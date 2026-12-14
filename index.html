@@ -183,6 +183,27 @@
       border: 2px solid #1e293b;
       border-radius: 10px;
     }
+
+    /* Handwriting Canvas Styling */
+    .writing-stage {
+      position: relative;
+      width: 100%;
+      height: 14rem;
+    }
+    @media (min-width: 640px) {
+      .writing-stage { height: 16rem; }
+    }
+
+    .writing-canvas {
+      touch-action: none;
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      background-color: #fffef7;
+    }
   </style>
 </head>
 <body class="relative flex flex-col items-center justify-between p-3 sm:p-5">
@@ -352,46 +373,59 @@
 
       <!-- 3 Game Mode Launch Cards -->
       <div class="font-cartoon font-bold text-slate-800 text-lg sm:text-xl mb-2.5 flex items-center gap-2">
-        <span>🎮</span> <span>5. Chọn Phần Thi Đấu (3 Chế Độ Chính):</span>
+        <span>🎮</span> <span>5. Chọn Phần Thi Đấu (4 Chế Độ Chính):</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <!-- Part 1: Word Meaning (Vietnamese) -->
         <button onclick="startGame('meaning')" class="comic-btn bg-sky-300 hover:bg-sky-400 p-4 text-left flex flex-col justify-between gap-2">
-          <div class="flex items-center gap-3">
-            <div class="text-3xl bg-white border-3 border-slate-800 rounded-2xl p-2 shrink-0 shadow-[0_3px_0_#1e293b]">🎯</div>
-            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+          <div class="flex items-center gap-2.5">
+            <div class="text-2xl sm:text-3xl bg-white border-3 border-slate-800 rounded-2xl p-2 shrink-0 shadow-[0_3px_0_#1e293b]">🎯</div>
+            <div class="font-cartoon font-bold text-base sm:text-lg text-slate-900 leading-tight">
               Phần 1: Nghĩa Tiếng Việt
             </div>
           </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-800">
+          <p class="text-xs font-bold text-slate-800">
             Nhìn chữ Hán (kèm hoặc ẩn Pinyin) và chọn nghĩa tiếng Việt đúng nhất!
           </p>
         </button>
 
         <!-- Part 2: Example Sentence -->
         <button onclick="startGame('example')" class="comic-btn bg-emerald-300 hover:bg-emerald-400 p-4 text-left flex flex-col justify-between gap-2">
-          <div class="flex items-center gap-3">
-            <div class="text-3xl bg-white border-3 border-slate-800 rounded-2xl p-2 shrink-0 shadow-[0_3px_0_#1e293b]">✏️</div>
-            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+          <div class="flex items-center gap-2.5">
+            <div class="text-2xl sm:text-3xl bg-white border-3 border-slate-800 rounded-2xl p-2 shrink-0 shadow-[0_3px_0_#1e293b]">✏️</div>
+            <div class="font-cartoon font-bold text-base sm:text-lg text-slate-900 leading-tight">
               Phần 2: Điền Từ Vào Ví Dụ
             </div>
           </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-800">
+          <p class="text-xs font-bold text-slate-800">
             Đọc câu ví dụ sơ cấp ngắn gọn và chọn từ thích hợp điền vào chỗ trống!
           </p>
         </button>
 
         <!-- Part 3: Mixed Challenge -->
         <button onclick="startGame('mix')" class="comic-btn bg-amber-300 hover:bg-amber-400 p-4 text-left flex flex-col justify-between gap-2">
-          <div class="flex items-center gap-3">
-            <div class="text-3xl bg-white border-3 border-slate-800 rounded-2xl p-2 shrink-0 shadow-[0_3px_0_#1e293b]">🚀</div>
-            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+          <div class="flex items-center gap-2.5">
+            <div class="text-2xl sm:text-3xl bg-white border-3 border-slate-800 rounded-2xl p-2 shrink-0 shadow-[0_3px_0_#1e293b]">🚀</div>
+            <div class="font-cartoon font-bold text-base sm:text-lg text-slate-900 leading-tight">
               Phần 3: Tổng Hợp (Mixed)
             </div>
           </div>
-          <p class="text-xs sm:text-sm font-bold text-slate-800">
-            Kết hợp xen kẽ cả Nghĩa Tiếng Việt và Điền Từ Vào Câu Ví Dụ qua toàn bộ 21 bài!
+          <p class="text-xs font-bold text-slate-800">
+            Kết hợp xen kẽ cả Nghĩa Tiếng Việt và Điền Từ Vào Câu Ví Dụ qua 21 bài!
+          </p>
+        </button>
+
+        <!-- Part 4: Interactive Writing & Drawing Mode -->
+        <button onclick="startGame('writing')" class="comic-btn bg-purple-300 hover:bg-purple-400 p-4 text-left flex flex-col justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="text-2xl sm:text-3xl bg-white border-3 border-slate-800 rounded-2xl p-2 shrink-0 shadow-[0_3px_0_#1e293b]">✍️</div>
+            <div class="font-cartoon font-bold text-base sm:text-lg text-slate-900 leading-tight">
+              Phần 4: Tập Viết Hán Tự
+            </div>
+          </div>
+          <p class="text-xs font-bold text-slate-800">
+            Vẽ &amp; viết chữ Hán (từ đơn đến câu) theo Pinyin, Âm thanh hoặc Nghĩa Việt!
           </p>
         </button>
       </div>
@@ -805,16 +839,47 @@
     ];
 
     /* =========================================================================
+       2B. ELEMENTARY SENTENCE BANK FOR WRITING MODE (UNITS 1–21)
+       ========================================================================= */
+    const SENTENCE_BANK = [
+      { unit: 1, hanzi: "我很好", pinyin: "wǒ hěn hǎo", pos: "câu ngắn", vi: "Tôi rất khỏe / Tôi rất tốt", example: "你好！___，谢谢。", examplePinyin: "Nǐ hǎo! ___ , xièxie.", exampleVi: "Xin chào! Tôi rất khỏe, cảm ơn." },
+      { unit: 2, hanzi: "你叫什么名字", pinyin: "nǐ jiào shénme míngzi", pos: "câu hỏi", vi: "Bạn tên là gì?", example: "请问，___？", examplePinyin: "Qǐngwèn, ___?", exampleVi: "Xin hỏi, bạn tên là gì?" },
+      { unit: 3, hanzi: "她是老师", pinyin: "tā shì lǎoshī", pos: "câu đơn", vi: "Cô ấy là giáo viên", example: "王丽___，很友好。", examplePinyin: "Wáng Lì ___, hěn yǒuhǎo.", exampleVi: "Vương Lệ là giáo viên, rất thân thiện." },
+      { unit: 4, hanzi: "我家有四口人", pinyin: "wǒ jiā yǒu sì kǒu rén", pos: "câu đơn", vi: "Nhà tôi có bốn người", example: "___：爸爸、妈妈、哥哥和我。", examplePinyin: "___: bàba, māma, gēge hé wǒ.", exampleVi: "Nhà tôi có bốn người: bố, mẹ, anh trai và tôi." },
+      { unit: 5, hanzi: "我今年二十岁", pinyin: "wǒ jīnnián èrshí suì", pos: "câu đơn", vi: "Năm nay tôi hai mươi tuổi", example: "你好，___，是大学生。", examplePinyin: "Nǐ hǎo, ___, shì dàxuéshēng.", exampleVi: "Xin chào, năm nay tôi hai mươi tuổi, là sinh viên." },
+      { unit: 6, hanzi: "现在几点", pinyin: "xiànzài jǐ diǎn", pos: "câu hỏi", vi: "Bây giờ mấy giờ?", example: "手表停了，请问___？", examplePinyin: "Shǒubiǎo tíng le, qǐngwèn ___?", exampleVi: "Đồng hồ ngừng chạy rồi, xin hỏi bây giờ mấy giờ?" },
+      { unit: 7, hanzi: "我去图书馆", pinyin: "wǒ qù túshūguǎn", pos: "câu đơn", vi: "Tôi đi thư viện", example: "下午___看书。", examplePinyin: "Xiàwǔ ___ kànshū.", exampleVi: "Buổi chiều tôi đi thư viện đọc sách." },
+      { unit: 8, hanzi: "苹果多少钱", pinyin: "píngguǒ duōshao qián", pos: "câu hỏi", vi: "Táo bao nhiêu tiền?", example: "老板，这个___？", examplePinyin: "Lǎobǎn, zhège ___?", exampleVi: "Ông chủ ơi, quả này (táo) bao nhiêu tiền?" },
+      { unit: 9, hanzi: "我喜欢喝茶", pinyin: "wǒ xǐhuan hē chá", pos: "câu đơn", vi: "Tôi thích uống trà", example: "每天早上___。", examplePinyin: "Měitiān zǎoshang ___.", exampleVi: "Mỗi sáng tôi thích uống trà." },
+      { unit: 10, hanzi: "书在桌子上", pinyin: "shū zài zhuōzi shàng", pos: "câu đơn", vi: "Sách ở trên bàn", example: "别找了，___。", examplePinyin: "Bié zhǎo le, ___.", exampleVi: "Đừng tìm nữa, sách ở trên bàn." },
+      { unit: 11, hanzi: "我坐地铁去", pinyin: "wǒ zuò dìtiě qù", pos: "câu đơn", vi: "Tôi đi tàu điện ngầm tới", example: "今天不堵车，___。", examplePinyin: "Jīntiān bù dǔchē, ___.", exampleVi: "Hôm nay không tắc đường, tôi đi tàu điện ngầm tới." },
+      { unit: 12, hanzi: "今天天气很好", pinyin: "jīntiān tiānqì hěn hǎo", pos: "câu đơn", vi: "Hôm nay thời tiết rất đẹp", example: "___，我们去公园吧！", examplePinyin: "___, wǒmen qù gōngyuán ba!", exampleVi: "Hôm nay thời tiết rất đẹp, chúng ta đi công viên nhé!" },
+      { unit: 13, hanzi: "我在学习汉语", pinyin: "wǒ zài xuéxí Hànyǔ", pos: "câu đơn", vi: "Tôi đang học tiếng Trung", example: "我现在在大学，___。", examplePinyin: "Wǒ xiànzài zài dàxué, ___.", exampleVi: "Bây giờ tôi ở đại học, tôi đang học tiếng Trung." },
+      { unit: 14, hanzi: "衣服很漂亮", pinyin: "yīfu hěn piàoliang", pos: "câu đơn", vi: "Quần áo rất đẹp", example: "你今天穿的___！", examplePinyin: "Nǐ jīntiān chuān de ___!", exampleVi: "Quần áo hôm nay bạn mặc rất đẹp!" },
+      { unit: 15, hanzi: "我坐飞机来的", pinyin: "wǒ zuò fēijī lái de", pos: "câu đơn", vi: "Tôi đến bằng máy bay", example: "从北京到这里，___。", examplePinyin: "Cóng Běijīng dào zhèlǐ, ___.", exampleVi: "Từ Bắc Kinh đến đây, tôi đến bằng máy bay." },
+      { unit: 16, hanzi: "我喜欢踢足球", pinyin: "wǒ xǐhuan tī zúqiú", pos: "câu đơn", vi: "Tôi thích đá bóng", example: "每个周末___。", examplePinyin: "Měi gè zhōumò ___.", exampleVi: "Mỗi cuối tuần tôi thích đá bóng." },
+      { unit: 17, hanzi: "我身体不舒服", pinyin: "wǒ shēntǐ bù shūfu", pos: "câu đơn", vi: "Người tôi không khỏe", example: "今天有点儿发烧，___。", examplePinyin: "Jīntiān yǒudiǎnr fāshāo, ___.", exampleVi: "Hôm nay hơi sốt, người tôi không khỏe." },
+      { unit: 18, hanzi: "请问怎么走", pinyin: "qǐngwèn zěnme zǒu", pos: "câu hỏi", vi: "Xin hỏi đi thế nào?", example: "去邮局，___？", examplePinyin: "Qù yóujú, ___?", exampleVi: "Đi bưu điện, xin hỏi đi thế nào?" },
+      { unit: 19, hanzi: "明天我给你打电话", pinyin: "míngtiān wǒ gěi nǐ dǎ diànhuà", pos: "câu đơn", vi: "Ngày mai tôi gọi điện cho bạn", example: "今天太忙了，___。", examplePinyin: "Jīntiān tài máng le, ___.", exampleVi: "Hôm nay bận quá, ngày mai tôi gọi điện cho bạn." },
+      { unit: 20, hanzi: "祝你生日快乐", pinyin: "zhù nǐ shēngrì kuàilè", pos: "câu chúc", vi: "Chúc bạn sinh nhật vui vẻ", example: "这是生日蛋糕，___！", examplePinyin: "Zhè shì shēngrì dàngāo, ___!", exampleVi: "Đây là bánh sinh nhật, chúc bạn sinh nhật vui vẻ!" },
+      { unit: 21, hanzi: "房间很干净", pinyin: "fángjiān hěn gānjìng", pos: "câu đơn", vi: "Căn phòng rất sạch sẽ", example: "打扫完了，___。", examplePinyin: "Dǎsǎo wán le, ___.", exampleVi: "Dọn dẹp xong rồi, căn phòng rất sạch sẽ." }
+    ];
+
+    /* =========================================================================
        3. GAME STATE & CONFIGURATION
        ========================================================================= */
     const state = {
-      playMode: 'teams',       // 'teams' | 'solo'
-      showPinyin: true,        // true | false (live toggleable!)
-      showExTranslation: true, // true | false (live toggleable!)
-      unitRange: 'all',        // 'all' | '1-7' | '8-14' | '15-21'
-      timerEnabled: false,     // false (Untimed default) | true (20s)
-      roundOption: 21,         // 10 | 21 | 42 | 'all'
-      gameMode: 'mix',         // 'meaning' | 'example' | 'mix'
+      playMode: 'teams',         // 'teams' | 'solo'
+      showPinyin: true,          // true | false (live toggleable!)
+      showExTranslation: true,   // true | false (live toggleable!)
+      unitRange: 'all',          // 'all' | '1-7' | '8-14' | '15-21'
+      timerEnabled: false,       // false (Untimed default) | true (20s)
+      roundOption: 21,           // 10 | 21 | 42 | 'all'
+      gameMode: 'mix',           // 'meaning' | 'example' | 'mix' | 'writing'
+      writingTier: 'pinyin',     // 'pinyin' | 'audio' | 'meaning'
+      writingScope: 'word',      // 'word' | 'sentence'
+      showWritingGrid: true,     // true | false (guide grid / mễ tự)
+      showReferenceHanzi: false, // true | false (show reference Hanzi for tracing/check)
       currentRoundIndex: 0,
       questions: [],
       redScore: 0,
@@ -827,6 +892,17 @@
       maxTime: 20,
       recapLog: []
     };
+
+    // Handwriting Canvas Runtime State
+    let writeCanvas = null;
+    let writeCtx = null;
+    let isDrawingStroke = false;
+    let strokeHistory = [];
+    let currentStroke = [];
+    let activePointerId = null;
+    let canvasW = 0;
+    let canvasH = 0;
+    let writingResizeObserver = null;
 
     /* =========================================================================
        4. SETUP & LIVE TOGGLES (PINYIN & TRANSLATION)
@@ -862,7 +938,7 @@
         liveBtn.classList.remove('bg-slate-200');
         liveBtn.classList.add('bg-emerald-300');
       } else {
-        setupBtn.textContent = "汉字 Pinyin: OFF (Chỉ Hán Tự)";
+        setupBtn.textContent = "汉字 Pinyin: OFF";
         setupBtn.classList.remove('bg-emerald-300');
         setupBtn.classList.add('bg-slate-200');
         liveLabel.textContent = "Pinyin: OFF";
@@ -966,7 +1042,15 @@
     }
 
     function buildQuestionDeck(mode) {
-      const pool = getFilteredVocabPool();
+      const isSentenceWriting = mode === 'writing' && state.writingScope === 'sentence';
+      const sourceBank = isSentenceWriting ? SENTENCE_BANK : VOCAB_BANK;
+
+      let pool = sourceBank;
+      if (state.unitRange === '1-7') pool = sourceBank.filter(v => v.unit >= 1 && v.unit <= 7);
+      else if (state.unitRange === '8-14') pool = sourceBank.filter(v => v.unit >= 8 && v.unit <= 14);
+      else if (state.unitRange === '15-21') pool = sourceBank.filter(v => v.unit >= 15 && v.unit <= 21);
+      if (pool.length === 0) pool = [...sourceBank];
+
       const targetCount = state.roundOption === 'all' ? pool.length : Math.min(state.roundOption, pool.length);
 
       let selectedWords = shuffleArray(pool);
@@ -978,7 +1062,17 @@
       return selectedWords.map((vocabItem, idx) => {
         const qType = mode === 'mix' ? (idx % 2 === 0 ? 'meaning' : 'example') : mode;
 
-        // Pick 3 distractors (preferring matching part of speech so options feel natural)
+        if (qType === 'writing') {
+          return {
+            type: 'writing',
+            writingTier: state.writingTier,
+            writingScope: state.writingScope,
+            target: vocabItem,
+            options: []
+          };
+        }
+
+        // Pick 3 distractors from VOCAB_BANK for multiple-choice modes
         const samePos = VOCAB_BANK.filter(v => v.hanzi !== vocabItem.hanzi && v.pos === vocabItem.pos);
         const diffPos = VOCAB_BANK.filter(v => v.hanzi !== vocabItem.hanzi && v.pos !== vocabItem.pos);
         const distractors = [...shuffleArray(samePos), ...shuffleArray(diffPos)].slice(0, 3);
@@ -997,6 +1091,319 @@
     }
 
     /* =========================================================================
+       4B. WRITING & DRAWING CANVAS ENGINE (POINTER / TOUCH / MOUSE)
+       ========================================================================= */
+    function initWritingCanvas() {
+      writeCanvas = document.getElementById('writingCanvas');
+      if (!writeCanvas) return;
+      writeCtx = writeCanvas.getContext('2d');
+      isDrawingStroke = false;
+      activePointerId = null;
+
+      writeCanvas.addEventListener('pointerdown', handlePointerDown);
+      writeCanvas.addEventListener('pointermove', handlePointerMove);
+      writeCanvas.addEventListener('pointerup', handlePointerUp);
+      writeCanvas.addEventListener('pointercancel', handlePointerUp);
+      writeCanvas.addEventListener('lostpointercapture', handlePointerUp);
+      writeCanvas.addEventListener('contextmenu', e => e.preventDefault());
+
+      if (writingResizeObserver) writingResizeObserver.disconnect();
+      if ('ResizeObserver' in window) {
+        writingResizeObserver = new ResizeObserver(resizeWritingCanvas);
+        writingResizeObserver.observe(writeCanvas);
+      }
+      window.addEventListener('resize', resizeWritingCanvas); // also catches browser zoom
+      resizeWritingCanvas();
+
+      // Redraw once the Chinese font for the reference characters has loaded
+      if (document.fonts) {
+        const hanzi = state.questions[state.currentRoundIndex].target.hanzi;
+        document.fonts.load('900 48px "Noto Sans SC"', hanzi).then(redrawWritingCanvas, () => {});
+      }
+    }
+
+    function resizeWritingCanvas() {
+      if (!writeCanvas || !writeCtx) return;
+      // clientWidth/Height ignore CSS animations (pop-in, shake); getBoundingClientRect does not
+      const w = writeCanvas.clientWidth;
+      const h = writeCanvas.clientHeight;
+      if (!w || !h) return;
+
+      // Keep existing ink in proportion when the window or phone orientation changes
+      if (canvasW && canvasH && (w !== canvasW || h !== canvasH)) {
+        const k = Math.min(w / canvasW, h / canvasH);
+        const move = p => ({ x: w / 2 + (p.x - canvasW / 2) * k, y: h / 2 + (p.y - canvasH / 2) * k });
+        strokeHistory = strokeHistory.map(st => st.map(move));
+        currentStroke = currentStroke.map(move);
+      }
+      canvasW = w;
+      canvasH = h;
+
+      const dpr = window.devicePixelRatio || 1;
+      writeCanvas.width = Math.round(w * dpr);
+      writeCanvas.height = Math.round(h * dpr);
+      writeCtx.setTransform(writeCanvas.width / w, 0, 0, writeCanvas.height / h, 0, 0);
+      redrawWritingCanvas();
+    }
+
+    function getCanvasPoint(e) {
+      const rect = writeCanvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (writeCanvas.clientWidth / rect.width),
+        y: (e.clientY - rect.top) * (writeCanvas.clientHeight / rect.height)
+      };
+    }
+
+    function handlePointerDown(e) {
+      if (state.answered || !writeCtx) return;
+      if (activePointerId !== null || e.button !== 0) return; // one finger / left button only
+      e.preventDefault();
+      initAudio();
+      playSound('pop');
+      activePointerId = e.pointerId;
+      try { writeCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      document.getElementById('writingNudge').classList.add('hidden');
+      isDrawingStroke = true;
+      currentStroke = [getCanvasPoint(e)];
+      redrawWritingCanvas();
+    }
+
+    function handlePointerMove(e) {
+      if (!isDrawingStroke || e.pointerId !== activePointerId || state.answered) return;
+      e.preventDefault();
+      currentStroke.push(getCanvasPoint(e));
+      redrawWritingCanvas();
+    }
+
+    function handlePointerUp(e) {
+      if (e && e.pointerId !== activePointerId) return;
+      activePointerId = null;
+      if (!isDrawingStroke) return;
+      isDrawingStroke = false;
+      if (currentStroke.length > 0) {
+        strokeHistory.push([...currentStroke]);
+        currentStroke = [];
+        redrawWritingCanvas();
+      }
+    }
+
+    // One square practice cell per character, wrapping onto more rows when that makes cells bigger
+    function getCharLayout(w, h, count) {
+      let best = null;
+      for (let rows = 1; rows <= Math.min(4, count); rows++) {
+        const cols = Math.ceil(count / rows);
+        const size = Math.min((w - 12) / cols, (h - 12) / rows);
+        if (!best || size > best.size + 0.5) best = { rows, cols, size };
+      }
+      const left = (w - best.cols * best.size) / 2;
+      const top = (h - best.rows * best.size) / 2;
+      best.cells = Array.from({ length: count }, (_, i) => ({
+        x: left + (i % best.cols) * best.size,
+        y: top + Math.floor(i / best.cols) * best.size
+      }));
+      return best;
+    }
+
+    function drawGuideGrid(ctx, layout) {
+      if (!state.showWritingGrid) return;
+      ctx.save();
+      layout.cells.forEach(({ x, y }) => {
+        const a = x + 3, b = y + 3, d = layout.size - 6;
+
+        ctx.setLineDash([]);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(a, b, d, d);
+
+        // Dashed crosshairs & diagonals (米字格)
+        ctx.setLineDash([6, 6]);
+        ctx.strokeStyle = 'rgba(251, 146, 60, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(a + d / 2, b);
+        ctx.lineTo(a + d / 2, b + d);
+        ctx.moveTo(a, b + d / 2);
+        ctx.lineTo(a + d, b + d / 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.beginPath();
+        ctx.moveTo(a, b);
+        ctx.lineTo(a + d, b + d);
+        ctx.moveTo(a + d, b);
+        ctx.lineTo(a, b + d);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function drawReferenceWatermark(ctx, layout, chars) {
+      if (!state.showReferenceHanzi && !state.answered) return;
+      ctx.save();
+      ctx.font = `900 ${Math.round(layout.size * 0.78)}px "Noto Sans SC", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = state.answered ? 'rgba(16, 185, 129, 0.3)' : 'rgba(99, 102, 241, 0.22)';
+      layout.cells.forEach(({ x, y }, i) => {
+        ctx.fillText(chars[i], x + layout.size / 2, y + layout.size / 2 + 2);
+      });
+      ctx.restore();
+    }
+
+    function drawSingleStroke(ctx, pts, width) {
+      if (!pts || pts.length === 0) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.fillStyle = ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      if (pts.length === 1) {
+        ctx.arc(pts[0].x, pts[0].y, width / 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function redrawWritingCanvas() {
+      if (!writeCanvas || !writeCtx || !canvasW) return;
+      const q = state.questions[state.currentRoundIndex];
+      const chars = [...q.target.hanzi];
+      const layout = getCharLayout(canvasW, canvasH, chars.length);
+      const brush = Math.max(3.5, Math.min(8, layout.size * 0.045));
+
+      writeCtx.clearRect(0, 0, canvasW, canvasH);
+      writeCtx.fillStyle = '#fffef7';
+      writeCtx.fillRect(0, 0, canvasW, canvasH);
+
+      drawGuideGrid(writeCtx, layout);
+      drawReferenceWatermark(writeCtx, layout, chars);
+
+      strokeHistory.forEach(st => drawSingleStroke(writeCtx, st, brush));
+      if (currentStroke.length > 0) drawSingleStroke(writeCtx, currentStroke, brush);
+    }
+
+    function undoWritingStroke() {
+      if (state.answered || strokeHistory.length === 0) return;
+      playSound('pop');
+      strokeHistory.pop();
+      redrawWritingCanvas();
+    }
+
+    function clearWritingCanvas() {
+      if (state.answered) return;
+      playSound('pop');
+      strokeHistory = [];
+      currentStroke = [];
+      redrawWritingCanvas();
+    }
+
+    function toggleWritingGrid() {
+      playSound('pop');
+      state.showWritingGrid = !state.showWritingGrid;
+      const btn = document.getElementById('gridToggleBtn');
+      if (btn) {
+        btn.textContent = state.showWritingGrid ? "📐 Lưới ô: BẬT" : "⬜ Lưới ô: TẮT";
+        btn.classList.toggle('bg-amber-200', state.showWritingGrid);
+        btn.classList.toggle('bg-slate-200', !state.showWritingGrid);
+      }
+      redrawWritingCanvas();
+    }
+
+    function toggleReferenceHanzi() {
+      playSound('pop');
+      state.showReferenceHanzi = !state.showReferenceHanzi;
+      const btn = document.getElementById('refHanziBtn');
+      if (btn) {
+        btn.textContent = state.showReferenceHanzi ? "👁️ Ẩn chữ mẫu" : "👁️ Xem chữ mẫu";
+        btn.classList.toggle('bg-indigo-300', state.showReferenceHanzi);
+        btn.classList.toggle('bg-white', !state.showReferenceHanzi);
+      }
+      redrawWritingCanvas();
+    }
+
+    function switchWritingTier(newTier) {
+      if (state.answered || state.writingTier === newTier) return;
+      playSound('pop');
+      state.writingTier = newTier;
+      state.questions.forEach(q => { if (q.type === 'writing') q.writingTier = newTier; });
+      renderRound(true);
+    }
+
+    function switchWritingScope(newScope) {
+      playSound('pop');
+      if (state.writingScope === newScope) return;
+      state.writingScope = newScope;
+      // Rebuild deck for the chosen scope (Word vs Short Sentence) and restart from round 0
+      state.currentRoundIndex = 0;
+      state.redScore = 0;
+      state.blueScore = 0;
+      state.activeTeam = 'red';
+      state.streak = 0;
+      state.recapLog = [];
+      state.questions = buildQuestionDeck('writing');
+      renderRound();
+    }
+
+    function gradeWritingAttempt(passed) {
+      if (state.answered) return;
+      if (passed && strokeHistory.length === 0) {
+        // Gentle non-blocking nudge inside feedback/prompt area without alert()
+        const nudge = document.getElementById('writingNudge');
+        if (nudge) {
+          nudge.textContent = "✍️ Hãy vẽ thử chữ Hán lên bảng trước khi bấm Viết Đúng nhé!";
+          nudge.classList.remove('hidden');
+        }
+        playSound('wrong');
+        return;
+      }
+
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const q = state.questions[state.currentRoundIndex];
+      document.querySelectorAll('.write-action-btn').forEach(b => { b.disabled = true; });
+
+      // Reveal reference character watermark & full answer info
+      redrawWritingCanvas();
+
+      // Tier bonus: Meaning (hardest) +40, Audio +25, Pinyin +10
+      const tierBonus = q.writingTier === 'meaning' ? 40 : q.writingTier === 'audio' ? 25 : 10;
+      const scopeBonus = q.writingScope === 'sentence' ? 40 : 0;
+
+      let pts = 0;
+      if (passed) {
+        state.streak += 1;
+        const streakBonus = state.streak >= 2 ? (state.streak - 1) * 20 : 0;
+        pts = 100 + tierBonus + scopeBonus + streakBonus;
+        if (state.playMode === 'teams' && state.activeTeam === 'blue') {
+          state.blueScore += pts;
+        } else {
+          state.redScore += pts;
+        }
+        updateScoreboardUI();
+        playSound('correct');
+        launchConfetti();
+        showFeedback(true, `🎉 Viết chuẩn quá! +${pts} điểm`, q.target);
+      } else {
+        state.streak = 0;
+        updateScoreboardUI();
+        playSound('wrong');
+        document.getElementById('questionStage').classList.add('shake-anim');
+        showFeedback(false, `✍️ Hãy so với chữ mẫu "${q.target.hanzi}" và luyện thêm nhé!`, q.target);
+      }
+
+      state.recapLog.push({
+        vocab: q.target,
+        correct: passed
+      });
+    }
+
+    /* =========================================================================
        5. START & RENDER ROUNDS
        ========================================================================= */
     function startGame(mode) {
@@ -1008,6 +1415,7 @@
       state.activeTeam = 'red';
       state.streak = 0;
       state.recapLog = [];
+      state.showReferenceHanzi = false;
       state.questions = buildQuestionDeck(mode);
 
       document.getElementById('startScreen').classList.add('hidden');
@@ -1139,6 +1547,12 @@
         }
       });
 
+      if (q.type === 'writing') {
+        handlePointerUp();
+        document.querySelectorAll('.write-action-btn').forEach(b => { b.disabled = true; });
+        redrawWritingCanvas();
+      }
+
       state.recapLog.push({
         vocab: q.target,
         correct: false
@@ -1152,13 +1566,20 @@
       if (!q) return;
       if (q.type === 'meaning') {
         speakChinese(q.target.hanzi);
+      } else if (q.type === 'writing') {
+        speakChinese(q.target.hanzi);
       } else {
         speakChinese(q.target.example.replace('___', q.target.hanzi));
       }
     }
 
-    function renderRound() {
-      state.answered = false;
+    function renderRound(keepProgress = false) {
+      if (!keepProgress) {
+        state.answered = false;
+        state.showReferenceHanzi = false;
+        strokeHistory = [];
+        currentStroke = [];
+      }
       const q = state.questions[state.currentRoundIndex];
       const v = q.target;
 
@@ -1167,7 +1588,7 @@
       const stage = document.getElementById('questionStage');
       stage.classList.remove('pop-in', 'shake-anim');
       void stage.offsetWidth;
-      stage.classList.add('pop-in');
+      if (!keepProgress) stage.classList.add('pop-in');
 
       const modeBadge = document.getElementById('modeBadge');
       const unitBadge = document.getElementById('unitBadge');
@@ -1217,7 +1638,7 @@
       }
 
       /* --- PART 2: EASY EXAMPLE SENTENCE FILL-IN-THE-BLANK --- */
-      else {
+      else if (q.type === 'example') {
         modeBadge.textContent = "✏️ PHẦN 2: ĐIỀN TỪ VÀO VÍ DỤ";
         modeBadge.className = "inline-flex items-center gap-1.5 bg-emerald-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
         speakBtnLabel.textContent = "Nghe cả câu";
@@ -1264,8 +1685,134 @@
         area.appendChild(grid);
       }
 
+      /* --- PART 4: INTERACTIVE WRITING & DRAWING MODE (PINYIN / AUDIO / VIETNAMESE) --- */
+      else {
+        const tier = q.writingTier || state.writingTier;
+        const scope = q.writingScope || state.writingScope;
+
+        modeBadge.textContent = "✍️ PHẦN 4: TẬP VIẾT HÁN TỰ";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-purple-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        speakBtnLabel.textContent = "Nghe phát âm";
+
+        if (tier === 'pinyin') {
+          promptEl.textContent = scope === 'sentence'
+            ? "Đọc Pinyin bên dưới và viết cả câu chữ Hán lên bảng:"
+            : "Nhìn Pinyin bên dưới và vẽ/viết chữ Hán tương ứng lên bảng:";
+        } else if (tier === 'audio') {
+          promptEl.textContent = scope === 'sentence'
+            ? "Nghe âm thanh tiếng Trung và viết cả câu chữ Hán lên bảng:"
+            : "Nghe phát âm tiếng Trung (không lộ chữ) và viết chữ Hán lên bảng:";
+        } else {
+          promptEl.textContent = scope === 'sentence'
+            ? "Đọc nghĩa tiếng Việt và tự viết cả câu tiếng Trung lên bảng:"
+            : "Chỉ nhìn nghĩa tiếng Việt và tự viết chữ Hán tương ứng lên bảng:";
+        }
+
+        // Tier & Scope Controls Bar
+        const controlsRow = document.createElement('div');
+        controlsRow.className = "flex flex-wrap items-center justify-between gap-2 mb-3";
+        controlsRow.innerHTML = `
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-black text-slate-700 mr-1">Cấp độ:</span>
+            <button onclick="switchWritingTier('pinyin')" class="write-action-btn comic-btn px-2.5 py-1 text-xs font-cartoon font-bold ${tier === 'pinyin' ? 'bg-amber-300 ring-2 ring-slate-900' : 'bg-white'}">
+              🔤 1. Từ Pinyin
+            </button>
+            <button onclick="switchWritingTier('audio')" class="write-action-btn comic-btn px-2.5 py-1 text-xs font-cartoon font-bold ${tier === 'audio' ? 'bg-amber-300 ring-2 ring-slate-900' : 'bg-white'}">
+              🎧 2. Nghe Âm Thanh
+            </button>
+            <button onclick="switchWritingTier('meaning')" class="write-action-btn comic-btn px-2.5 py-1 text-xs font-cartoon font-bold ${tier === 'meaning' ? 'bg-amber-300 ring-2 ring-slate-900' : 'bg-white'}">
+              🇻🇳 3. Nghĩa Tiếng Việt
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-black text-slate-700">Độ dài:</span>
+            <button onclick="switchWritingScope('word')" class="comic-btn px-2.5 py-1 text-xs font-cartoon font-bold ${scope === 'word' ? 'bg-sky-300 ring-2 ring-slate-900' : 'bg-white'}">
+              Từ vựng
+            </button>
+            <button onclick="switchWritingScope('sentence')" class="comic-btn px-2.5 py-1 text-xs font-cartoon font-bold ${scope === 'sentence' ? 'bg-sky-300 ring-2 ring-slate-900' : 'bg-white'}">
+              Câu hoàn chỉnh
+            </button>
+          </div>
+        `;
+        area.appendChild(controlsRow);
+
+        // Prompt Clue Card (Adapts cleanly by Tier + Pinyin/Translation toggles)
+        const clueCard = document.createElement('div');
+        clueCard.className = "comic-card-sm bg-purple-50 p-4 mb-3 text-center space-y-1.5";
+
+        if (tier === 'pinyin') {
+          clueCard.innerHTML = `
+            <div class="text-xs font-black uppercase tracking-wider text-purple-800">PINYIN MỤC TIÊU</div>
+            <div class="font-cartoon font-extrabold text-2xl sm:text-4xl text-indigo-800">${v.pinyin}</div>
+            <div class="ex-trans-dynamic ${state.showExTranslation ? '' : 'hidden'} inline-block bg-white border-2 border-slate-800 rounded-xl px-3 py-1 text-xs sm:text-sm font-extrabold text-slate-800">
+              💡 Gợi ý nghĩa: "${v.vi}"
+            </div>
+          `;
+        } else if (tier === 'audio') {
+          clueCard.innerHTML = `
+            <div class="text-xs font-black uppercase tracking-wider text-purple-800">CHẾ ĐỘ NGHE VIẾT (DICTATION)</div>
+            <button onclick="speakCurrentTarget()" class="comic-btn bg-emerald-300 hover:bg-emerald-400 px-5 py-2 font-cartoon font-extrabold text-sm sm:text-base text-slate-900 inline-flex items-center gap-2 mt-1">
+              <span>🔊</span> <span>Phát Âm Thanh (${scope === 'sentence' ? 'Cả Câu' : 'Từ Vựng'})</span>
+            </button>
+            <div class="pinyin-dynamic ${state.showPinyin ? '' : 'hidden'} text-sm sm:text-base font-bold text-indigo-700 mt-1">
+              Pinyin gợi ý: ${v.pinyin}
+            </div>
+            <div class="ex-trans-dynamic ${state.showExTranslation ? '' : 'hidden'} text-xs sm:text-sm font-extrabold text-emerald-900">
+              🇻🇳 Nghĩa: "${v.vi}"
+            </div>
+          `;
+        } else {
+          // Tier 3: Vietnamese meaning only (with optional Pinyin if toggled ON)
+          clueCard.innerHTML = `
+            <div class="text-xs font-black uppercase tracking-wider text-rose-700">NGHĨA TIẾNG VIỆT (KHÔNG LỘ CHỮ HÁN)</div>
+            <div class="font-cartoon font-extrabold text-2xl sm:text-3xl text-slate-900">"${v.vi}"</div>
+            <div class="pinyin-dynamic ${state.showPinyin ? '' : 'hidden'} text-sm font-bold text-indigo-700">
+              Pinyin gợi ý: ${v.pinyin}
+            </div>
+          `;
+        }
+        area.appendChild(clueCard);
+
+        // Handwriting Canvas Box + Canvas Toolbar
+        const canvasBox = document.createElement('div');
+        canvasBox.className = "comic-card-sm overflow-hidden bg-[#fffef7]";
+        canvasBox.innerHTML = `
+          <div class="writing-stage">
+            <canvas id="writingCanvas" class="writing-canvas"></canvas>
+          </div>
+          <div class="bg-slate-100 border-t-3 border-slate-800 p-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="undoWritingStroke()" class="write-action-btn comic-btn bg-white px-3 py-1.5 text-xs font-cartoon font-bold text-slate-900">
+                ↩️ Hoàn tác
+              </button>
+              <button type="button" onclick="clearWritingCanvas()" class="write-action-btn comic-btn bg-rose-200 px-3 py-1.5 text-xs font-cartoon font-bold text-slate-900">
+                🗑️ Xóa bảng
+              </button>
+              <button type="button" id="gridToggleBtn" onclick="toggleWritingGrid()" class="write-action-btn comic-btn ${state.showWritingGrid ? 'bg-amber-200' : 'bg-slate-200'} px-3 py-1.5 text-xs font-cartoon font-bold text-slate-900">
+                ${state.showWritingGrid ? '📐 Lưới ô: BẬT' : '⬜ Lưới ô: TẮT'}
+              </button>
+              <button type="button" id="refHanziBtn" onclick="toggleReferenceHanzi()" class="write-action-btn comic-btn ${state.showReferenceHanzi ? 'bg-indigo-300' : 'bg-white'} px-3 py-1.5 text-xs font-cartoon font-bold text-slate-900">
+                ${state.showReferenceHanzi ? '👁️ Ẩn chữ mẫu' : '👁️ Xem chữ mẫu'}
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="gradeWritingAttempt(false)" class="write-action-btn comic-btn bg-amber-100 hover:bg-amber-200 px-3.5 py-1.5 text-xs sm:text-sm font-cartoon font-bold text-slate-900">
+                🔄 Cần Luyện Thêm
+              </button>
+              <button type="button" onclick="gradeWritingAttempt(true)" class="write-action-btn comic-btn bg-emerald-400 hover:bg-emerald-500 px-4 py-1.5 text-xs sm:text-sm font-cartoon font-extrabold text-slate-900">
+                ✅ Viết Đúng (+Điểm)
+              </button>
+            </div>
+          </div>
+          <div id="writingNudge" class="hidden bg-amber-200 border-t-2 border-slate-800 px-3 py-1.5 text-xs font-extrabold text-slate-900 text-center"></div>
+        `;
+        area.appendChild(canvasBox);
+
+        initWritingCanvas();
+      }
+
       updateScoreboardUI();
-      startRoundTimer();
+      if (!keepProgress) startRoundTimer();
     }
 
     /* =========================================================================
