@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boya Elementary (Units 1–21) — Từ Vựng Sơ Cấp Lab</title>
+  <!-- Google Fonts: Fredoka (Chunky Cartoon Headings), Nunito (Clean Readable Body) & Noto Sans SC (Crisp Hanzi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@500;700;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ink: #1e293b;
+      --sky-top: #7dd3fc;
+      --sky-bottom: #e0f2fe;
+      --factory-orange: #fb923c;
+      --factory-yellow: #facc15;
+      --nature-green: #4ade80;
+      --team-red: #ef4444;
+      --team-blue: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', 'Noto Sans SC', sans-serif;
+      background: linear-gradient(180deg, #60a5fa 0%, #bae6fd 45%, #fef08a 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-cartoon {
+      font-family: 'Fredoka', 'Noto Sans SC', cursive, sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .font-hanzi {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+
+    /* Thick Cartoon Borders & Comic Shadows */
+    .comic-card {
+      background: #ffffff;
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .comic-card-sm {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    .comic-btn {
+      border: 3.5px solid var(--ink);
+      border-radius: 18px;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+      cursor: pointer;
+    }
+
+    .comic-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--ink);
+    }
+
+    .comic-btn:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    .comic-btn:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    /* Animated Cartoon Background Elements */
+    @keyframes floatCloud {
+      0% { transform: translateX(-15vw); }
+      100% { transform: translateX(115vw); }
+    }
+
+    @keyframes spinGear {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes beltMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 56px 0; }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75) translateY(15px); opacity: 0; }
+      70% { transform: scale(1.04) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .cloud {
+      position: fixed;
+      z-index: 0;
+      opacity: 0.85;
+      pointer-events: none;
+      animation: floatCloud linear infinite;
+    }
+
+    .gear-spin {
+      animation: spinGear 14s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Cartoon Conveyor Belt Track */
+    .conveyor-track {
+      background: repeating-linear-gradient(
+        -45deg,
+        #475569,
+        #475569 14px,
+        #334155 14px,
+        #334155 28px
+      );
+      border: 4px solid var(--ink);
+      border-radius: 999px;
+      animation: beltMove 1.4s linear infinite;
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.18), 0 5px 0 var(--ink);
+    }
+
+    .pop-in {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .shake-anim {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .bounce-slow {
+      animation: bounceSlow 2.2s ease-in-out infinite;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Custom Scrollbar for Review List */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border: 2px solid #1e293b;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-between p-3 sm:p-5">
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Cartoon Clouds & Background Scenery -->
+  <div class="cloud top-6" style="animation-duration: 38s; animation-delay: -5s;">
+    <svg width="130" height="65" viewBox="0 0 130 65" fill="none">
+      <path d="M28 55H102C114.15 55 124 45.15 124 33C124 21.5 115.2 12.1 104 11.1C99.5 4.4 91.8 0 83 0C71.1 0 61.1 8.1 58.3 19.1C55.4 17.7 52.1 17 48.5 17C37.2 17 28 26.2 28 37.5C28 38.1 28 38.6 28.1 39.2C18.5 40.2 11 48.3 11 58" fill="white" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="cloud top-24" style="animation-duration: 52s; animation-delay: -24s;">
+    <svg width="100" height="50" viewBox="0 0 130 65" fill="none">
+      <path d="M28 55H102C114.15 55 124 45.15 124 33C124 21.5 115.2 12.1 104 11.1C99.5 4.4 91.8 0 83 0C71.1 0 61.1 8.1 58.3 19.1C55.4 17.7 52.1 17 48.5 17C37.2 17 28 26.2 28 37.5C28 38.1 28 38.6 28.1 39.2C18.5 40.2 11 48.3 11 58" fill="white" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Top Navigation & Live Toggles Bar -->
+  <header class="relative z-10 w-full max-w-5xl flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div class="flex items-center gap-2">
+      <button id="homeBtn" onclick="returnToMenu()" class="comic-btn bg-amber-300 hover:bg-amber-400 px-3.5 py-2 font-cartoon font-bold text-slate-900 flex items-center gap-1.5 text-sm sm:text-base hidden">
+        <span>🏠</span> <span>Menu</span>
+      </button>
+
+      <div id="topBrandBadge" class="comic-card-sm bg-white px-3.5 py-1.5 flex items-center gap-2">
+        <span class="text-xl">🏮</span>
+        <span class="font-cartoon font-bold text-slate-800 text-sm sm:text-base">Boya Elementary U1–U21</span>
+      </div>
+    </div>
+
+    <!-- Live Toggle Pills: Pinyin ON/OFF, Example Translation ON/OFF & Sound -->
+    <div class="flex flex-wrap items-center gap-2 ml-auto">
+      <button id="livePinyinBtn" onclick="togglePinyinSetting()" class="comic-btn bg-emerald-300 hover:bg-emerald-400 px-3 py-2 font-cartoon font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-1" title="Bật/Tắt Pinyin">
+        <span>🔤</span> <span id="livePinyinLabel">Pinyin: ON</span>
+      </button>
+
+      <button id="liveTransBtn" onclick="toggleTransSetting()" class="comic-btn bg-amber-200 hover:bg-amber-300 px-3 py-2 font-cartoon font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-1" title="Bật/Tắt Dịch Sẵn Câu Ví Dụ">
+        <span>🇻🇳</span> <span id="liveTransLabel">Dịch Ví Dụ: ON</span>
+      </button>
+
+      <button id="soundToggleBtn" onclick="toggleSound()" class="comic-btn bg-sky-300 hover:bg-sky-400 px-3 py-2 font-cartoon font-bold text-slate-900 text-xs sm:text-sm flex items-center gap-1" title="Bật/Tắt Âm Thanh">
+        <span id="soundIcon">🔊</span>
+        <span class="hidden sm:inline" id="soundLabel">Sound ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="relative z-10 w-full max-w-5xl flex-1 flex flex-col justify-center">
+
+    <!-- ==================== 1. START / LOBBY SCREEN ==================== -->
+    <section id="startScreen" class="comic-card p-5 sm:p-8 bg-gradient-to-b from-white via-amber-50 to-emerald-50 pop-in">
+      <!-- Hero Banner -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-5 border-b-4 border-dashed border-slate-300">
+        <div class="text-center md:text-left">
+          <div class="inline-flex items-center gap-2 bg-amber-300 border-3 border-slate-800 rounded-full px-4 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-2 shadow-[0_3px_0_#1e293b]">
+            <span>博雅汉语 · 初级起步篇 I</span>
+            <span>•</span>
+            <span>📚 Bài 1 – Bài 21 (126 Từ)</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight drop-shadow-[0_3px_0_#facc15]">
+            BOYA ELEMENTARY LAB:<br>TỪ VỰNG UNITS 1–21!
+          </h1>
+          <p class="text-slate-700 font-bold text-sm sm:text-base mt-2 max-w-2xl">
+            Luyện trọn bộ <b>126 từ vựng Boya Sơ Cấp (Bài 1–21)</b> qua câu ví dụ siêu ngắn gọn, dễ hiểu! Bật/tắt <b>Pinyin</b> và <b>Dịch sẵn ví dụ</b> tùy theo trình độ của bạn!
+          </p>
+        </div>
+
+        <!-- Cartoon Mascot Illustration (Gear + Sprout + Chinese Lantern SVG) -->
+        <div class="shrink-0 bounce-slow">
+          <svg width="135" height="125" viewBox="0 0 140 130" fill="none">
+            <!-- Factory Gear -->
+            <g class="gear-spin" style="transform-origin: 50px 68px;">
+              <circle cx="50" cy="68" r="30" fill="#fb923c" stroke="#1e293b" stroke-width="4"/>
+              <circle cx="50" cy="68" r="13" fill="#fef08a" stroke="#1e293b" stroke-width="4"/>
+              <rect x="44" y="28" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="44" y="96" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="10" y="62" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+              <rect x="78" y="62" width="12" height="12" rx="3" fill="#fb923c" stroke="#1e293b" stroke-width="3.5"/>
+            </g>
+            <!-- Cute Eyes on Gear -->
+            <circle cx="44" cy="66" r="3.5" fill="#1e293b"/>
+            <circle cx="56" cy="66" r="3.5" fill="#1e293b"/>
+            <path d="M45 73 Q50 78 55 73" stroke="#1e293b" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <!-- Cute Red Lantern on Right -->
+            <line x1="106" y1="16" x2="106" y2="32" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+            <rect x="94" y="30" width="24" height="7" rx="3" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+            <ellipse cx="106" cy="56" rx="22" ry="20" fill="#ef4444" stroke="#1e293b" stroke-width="4"/>
+            <ellipse cx="106" cy="56" rx="11" ry="20" fill="none" stroke="#fca5a5" stroke-width="2.5"/>
+            <rect x="94" y="75" width="24" height="7" rx="3" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+            <line x1="106" y1="82" x2="106" y2="98" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+            <text x="106" y="61" text-anchor="middle" fill="#fef08a" font-size="14" font-weight="900" font-family="Noto Sans SC, sans-serif">初</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Setup Controls: 4 Configurable Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 my-4">
+        <!-- 1. Classroom Mode Selector -->
+        <div class="comic-card-sm p-3.5 bg-sky-100">
+          <div class="font-cartoon font-bold text-slate-800 text-sm sm:text-base mb-2 flex items-center gap-2">
+            <span>⚔️</span> <span>1. Chế độ thi đấu:</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="modeTeamsBtn" onclick="setPlayMode('teams')" class="comic-btn bg-amber-300 py-2 px-2.5 font-cartoon font-bold text-xs sm:text-sm text-slate-900 ring-4 ring-slate-900">
+              🔴 Red vs Blue 🔵
+            </button>
+            <button id="modeSoloBtn" onclick="setPlayMode('solo')" class="comic-btn bg-white py-2 px-2.5 font-cartoon font-bold text-xs sm:text-sm text-slate-700">
+              🧑‍🎓 Tự Luyện (Solo)
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Pinyin & Example Translation Difficulty Toggles -->
+        <div class="comic-card-sm p-3.5 bg-emerald-100">
+          <div class="font-cartoon font-bold text-slate-800 text-sm sm:text-base mb-2 flex items-center gap-2">
+            <span>🎛️</span> <span>2. Chế độ Pinyin &amp; Dịch Sẵn Ví Dụ:</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="setupPinyinBtn" onclick="togglePinyinSetting()" class="comic-btn bg-emerald-300 py-2 px-2.5 font-cartoon font-bold text-xs sm:text-sm text-slate-900">
+              🔤 Pinyin: ON
+            </button>
+            <button id="setupTransBtn" onclick="toggleTransSetting()" class="comic-btn bg-amber-300 py-2 px-2.5 font-cartoon font-bold text-xs sm:text-sm text-slate-900">
+              🇻🇳 Dịch Ví Dụ: ON
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Unit Range Selector -->
+        <div class="comic-card-sm p-3.5 bg-amber-100">
+          <div class="font-cartoon font-bold text-slate-800 text-sm sm:text-base mb-2 flex items-center gap-2">
+            <span>📖</span> <span>3. Chọn phạm vi bài học (Units 1–21):</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button onclick="setUnitRange('all')" data-range="all" class="unit-range-btn comic-btn bg-amber-300 py-1.5 px-2 font-cartoon font-bold text-xs text-slate-900 ring-3 ring-slate-900">
+              Bài 1–21 (126)
+            </button>
+            <button onclick="setUnitRange('1-7')" data-range="1-7" class="unit-range-btn comic-btn bg-white py-1.5 px-2 font-cartoon font-bold text-xs text-slate-700">
+              Bài 1–7 (42)
+            </button>
+            <button onclick="setUnitRange('8-14')" data-range="8-14" class="unit-range-btn comic-btn bg-white py-1.5 px-2 font-cartoon font-bold text-xs text-slate-700">
+              Bài 8–14 (42)
+            </button>
+            <button onclick="setUnitRange('15-21')" data-range="15-21" class="unit-range-btn comic-btn bg-white py-1.5 px-2 font-cartoon font-bold text-xs text-slate-700">
+              Bài 15–21 (42)
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Questions Count & Timer -->
+        <div class="comic-card-sm p-3.5 bg-pink-100">
+          <div class="font-cartoon font-bold text-slate-800 text-sm sm:text-base mb-2 flex items-center gap-2">
+            <span>⏱️</span> <span>4. Số lượng câu hỏi &amp; Tốc độ:</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="roundsToggleBtn" onclick="cycleRounds()" class="comic-btn bg-white py-2 px-2.5 font-cartoon font-bold text-xs sm:text-sm text-slate-900">
+              🎯 21 Câu (Mỗi bài 1 từ)
+            </button>
+            <button id="timerToggleBtn" onclick="toggleTimerSetting()" class="comic-btn bg-slate-200 py-2 px-2.5 font-cartoon font-bold text-xs sm:text-sm text-slate-900">
+              🐢 Không giới hạn giờ
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Game Mode Launch Cards -->
+      <div class="font-cartoon font-bold text-slate-800 text-lg sm:text-xl mb-2.5 flex items-center gap-2">
+        <span>🎮</span> <span>5. Chọn Phần Thi Đấu (3 Chế Độ Chính):</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <!-- Part 1: Word Meaning (Vietnamese) -->
+        <button onclick="startGame('meaning')" class="comic-btn bg-sky-300 hover:bg-sky-400 p-4 text-left flex flex-col justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="text-3xl bg-white border-3 border-slate-800 rounded-2xl p-2 shrink-0 shadow-[0_3px_0_#1e293b]">🎯</div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+              Phần 1: Nghĩa Tiếng Việt
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-800">
+            Nhìn chữ Hán (kèm hoặc ẩn Pinyin) và chọn nghĩa tiếng Việt đúng nhất!
+          </p>
+        </button>
+
+        <!-- Part 2: Example Sentence -->
+        <button onclick="startGame('example')" class="comic-btn bg-emerald-300 hover:bg-emerald-400 p-4 text-left flex flex-col justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="text-3xl bg-white border-3 border-slate-800 rounded-2xl p-2 shrink-0 shadow-[0_3px_0_#1e293b]">✏️</div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+              Phần 2: Điền Từ Vào Ví Dụ
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-800">
+            Đọc câu ví dụ sơ cấp ngắn gọn và chọn từ thích hợp điền vào chỗ trống!
+          </p>
+        </button>
+
+        <!-- Part 3: Mixed Challenge -->
+        <button onclick="startGame('mix')" class="comic-btn bg-amber-300 hover:bg-amber-400 p-4 text-left flex flex-col justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <div class="text-3xl bg-white border-3 border-slate-800 rounded-2xl p-2 shrink-0 shadow-[0_3px_0_#1e293b]">🚀</div>
+            <div class="font-cartoon font-bold text-lg sm:text-xl text-slate-900 leading-tight">
+              Phần 3: Tổng Hợp (Mixed)
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-800">
+            Kết hợp xen kẽ cả Nghĩa Tiếng Việt và Điền Từ Vào Câu Ví Dụ qua toàn bộ 21 bài!
+          </p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE GAMEPLAY SCREEN ==================== -->
+    <section id="gameScreen" class="hidden flex-col gap-3.5 pop-in">
+
+      <!-- Top Scoreboard & Turn Banner -->
+      <div id="scoreboardBar" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center">
+        <!-- Team Red / Solo Score -->
+        <div id="redTeamCard" class="comic-card-sm px-4 py-2.5 bg-red-100 flex items-center justify-between transition-all">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🚀</span>
+            <div>
+              <div id="p1Name" class="font-cartoon font-bold text-red-700 text-sm sm:text-base leading-none">TEAM RED</div>
+              <div id="p1TurnTag" class="text-[11px] font-black uppercase text-red-600 mt-0.5">● LƯỢT CỦA BẠN!</div>
+            </div>
+          </div>
+          <div id="redScore" class="font-cartoon font-extrabold text-2xl sm:text-3xl text-slate-900">0</div>
+        </div>
+
+        <!-- Round & Streak Center Status -->
+        <div class="comic-card-sm px-4 py-2 bg-white flex flex-col items-center justify-center">
+          <div class="flex items-center gap-3">
+            <span id="roundCounter" class="font-cartoon font-bold text-slate-800 text-sm sm:text-base">Câu 1 / 21</span>
+            <span id="streakBadge" class="hidden bg-amber-300 border-2 border-slate-800 rounded-full px-2.5 py-0.5 text-xs font-extrabold text-slate-900">
+              🔥 2x Streak!
+            </span>
+          </div>
+          <!-- Timer Progress Bar -->
+          <div id="timerContainer" class="w-full h-3.5 bg-slate-200 border-2 border-slate-800 rounded-full overflow-hidden mt-1.5">
+            <div id="timerFill" class="h-full bg-emerald-400 transition-all duration-100" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- Team Blue Card (Hidden in Solo Mode) -->
+        <div id="blueTeamCard" class="comic-card-sm px-4 py-2.5 bg-blue-100 flex items-center justify-between transition-all">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">⚡</span>
+            <div>
+              <div class="font-cartoon font-bold text-blue-700 text-sm sm:text-base leading-none">TEAM BLUE</div>
+              <div id="p2TurnTag" class="text-[11px] font-black uppercase text-blue-600 mt-0.5 hidden">● LƯỢT CỦA BẠN!</div>
+            </div>
+          </div>
+          <div id="blueScore" class="font-cartoon font-extrabold text-2xl sm:text-3xl text-slate-900">0</div>
+        </div>
+      </div>
+
+      <!-- Main Question Stage Card -->
+      <div id="questionStage" class="comic-card p-5 sm:p-7 bg-white relative overflow-hidden">
+        <!-- Mode Badge + Unit Tag + Speak Button -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modeBadge" class="inline-flex items-center gap-1.5 bg-sky-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900">
+              🎯 PHẦN 1: NGHĨA TIẾNG VIỆT
+            </span>
+            <span id="unitBadge" class="inline-flex items-center gap-1 bg-amber-100 border-2 border-slate-800 rounded-full px-3 py-1 font-extrabold text-xs text-slate-800">
+              📖 Boya Sơ Cấp · Bài 1
+            </span>
+          </div>
+
+          <button id="speakBtn" onclick="speakCurrentTarget()" class="comic-btn bg-emerald-300 hover:bg-emerald-400 px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
+            <span>🔊</span> <span id="speakBtnLabel">Nghe phát âm</span>
+          </button>
+        </div>
+
+        <!-- Prompt Title -->
+        <h2 id="questionPrompt" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug mb-3">
+          Từ tiếng Trung dưới đây có nghĩa tiếng Việt là gì?
+        </h2>
+
+        <!-- Dynamic Interactive Area -->
+        <div id="interactiveArea" class="my-2"></div>
+
+        <!-- Cartoon Conveyor Belt Decoration -->
+        <div class="mt-4 pt-1">
+          <div class="conveyor-track h-4 w-full"></div>
+        </div>
+
+        <!-- Feedback Banner (Appears After Answering) -->
+        <div id="feedbackBox" class="hidden mt-5 comic-card-sm p-4 sm:p-5 pop-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1.5">
+              <div id="feedbackTitle" class="font-cartoon font-extrabold text-xl sm:text-2xl flex items-center gap-2">
+                🎉 Chính xác! +100 điểm
+              </div>
+              <div id="feedbackWordLine" class="font-bold text-slate-900 text-base sm:text-lg"></div>
+              <div id="feedbackExampleBox" class="bg-white/90 border-2 border-slate-800 rounded-xl p-2.5 text-sm sm:text-base"></div>
+            </div>
+            <button id="nextRoundBtn" onclick="nextRound()" class="comic-btn bg-amber-300 hover:bg-amber-400 px-6 py-3 font-cartoon font-extrabold text-slate-900 text-base sm:text-lg shrink-0 flex items-center justify-center gap-2">
+              <span>Câu Tiếp Theo</span> <span>➡️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. END / PODIUM SCREEN ==================== -->
+    <section id="endScreen" class="hidden comic-card p-6 sm:p-8 bg-gradient-to-b from-yellow-100 via-white to-sky-100 pop-in text-center">
+      <div class="text-5xl sm:text-6xl mb-2 bounce-slow">🏆</div>
+      <h2 id="winnerHeadline" class="text-3xl sm:text-5xl font-extrabold text-slate-900 drop-shadow-[0_3px_0_#facc15]">
+        CHÚC MỪNG CHIẾN THẮNG!
+      </h2>
+      <p id="winnerSubtext" class="text-slate-700 font-bold text-base sm:text-lg mt-1">
+        Bậc thầy từ vựng Boya Chinese Elementary (Units 1–21)!
+      </p>
+
+      <!-- Final Scores Display -->
+      <div id="finalScoresGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto my-5">
+        <div class="comic-card-sm p-4 bg-red-100">
+          <div id="finalRedLabel" class="font-cartoon font-bold text-red-700 text-lg">🚀 TEAM RED</div>
+          <div id="finalRedScore" class="font-cartoon font-extrabold text-4xl text-slate-900 mt-1">0</div>
+        </div>
+        <div id="finalBlueBox" class="comic-card-sm p-4 bg-blue-100">
+          <div class="font-cartoon font-bold text-blue-700 text-lg">⚡ TEAM BLUE</div>
+          <div id="finalBlueScore" class="font-cartoon font-extrabold text-4xl text-slate-900 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Review Key Vocabulary Learned -->
+      <div class="text-left max-w-3xl mx-auto my-4">
+        <h3 class="font-cartoon font-bold text-lg sm:text-xl text-slate-800 mb-2 flex items-center gap-2">
+          <span>📚</span> <span>Bảng Tổng Kết Từ Vựng &amp; Ví Dụ Đã Ôn:</span>
+        </h3>
+        <div id="recapList" class="max-h-60 overflow-y-auto space-y-2 pr-1"></div>
+      </div>
+
+      <!-- Play Again Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+        <button onclick="restartSameMode()" class="comic-btn bg-emerald-400 hover:bg-emerald-500 px-6 py-3.5 font-cartoon font-extrabold text-slate-900 text-lg flex items-center gap-2">
+          <span>🔄</span> <span>Chơi Lại Chế Độ Này</span>
+        </button>
+        <button onclick="returnToMenu()" class="comic-btn bg-amber-300 hover:bg-amber-400 px-6 py-3.5 font-cartoon font-extrabold text-slate-900 text-lg flex items-center gap-2">
+          <span>🏠</span> <span>Về Menu Chính</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer -->
+  <footer class="relative z-10 mt-3 text-center text-xs font-extrabold text-slate-700/80">
+    Boya Chinese Elementary 1 (博雅汉语·初级起步篇 I) • Units 1–21 • 126 Core Words with Easy Examples
+  </footer>
+
+  <script>
+    /* =========================================================================
+       1. SYNTHESIZED CARTOON SOUND EFFECTS & MANDARIN TTS
+       ========================================================================= */
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      if (type === 'pop') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.09);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      } else if (type === 'correct') {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(freq, now + i * 0.07);
+          g.gain.setValueAtTime(0.25, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.07 + 0.25);
+          o.start(now + i * 0.07);
+          o.stop(now + i * 0.07 + 0.25);
+        });
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.linearRampToValueAtTime(135, now + 0.28);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      } else if (type === 'win') {
+        const fanfare = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        const times = [0, 0.1, 0.2, 0.32, 0.48, 0.6];
+        fanfare.forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.connect(g);
+          g.connect(audioCtx.destination);
+          o.frequency.setValueAtTime(freq, now + times[i]);
+          g.gain.setValueAtTime(0.26, now + times[i]);
+          g.gain.exponentialRampToValueAtTime(0.01, now + times[i] + 0.35);
+          o.start(now + times[i]);
+          o.stop(now + times[i] + 0.35);
+        });
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Sound ON' : 'Muted';
+      if (soundEnabled) playSound('pop');
+    }
+
+    function speakChinese(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 0.86;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* =========================================================================
+       2. BOYA CHINESE ELEMENTARY 1 (UNITS 1–21) — 126 CORE VOCABULARY WORDS
+          6 essential words per unit × 21 units = 126 words with simple examples!
+       ========================================================================= */
+    const VOCAB_BANK = [
+      // --- UNIT 1: 你好 (Greetings & Pronouns) ---
+      { unit: 1, hanzi: "你好", pinyin: "nǐ hǎo", pos: "cụm chào", vi: "xin chào", example: "老师，___！", examplePinyin: "Lǎoshī, ___!", exampleVi: "Thưa thầy/cô, xin chào ạ!" },
+      { unit: 1, hanzi: "我", pinyin: "wǒ", pos: "đại từ", vi: "tôi, tớ, mình", example: "___叫大卫，是学生。", examplePinyin: "___ jiào Dàwèi, shì xuésheng.", exampleVi: "Tôi tên là David, là học sinh." },
+      { unit: 1, hanzi: "很", pinyin: "hěn", pos: "phó từ", vi: "rất", example: "我今天___高兴。", examplePinyin: "Wǒ jīntiān ___ gāoxìng.", exampleVi: "Hôm nay tôi rất vui." },
+      { unit: 1, hanzi: "好", pinyin: "hǎo", pos: "tính từ", vi: "tốt, khỏe, ngon", example: "我身体很___，谢谢！", examplePinyin: "Wǒ shēntǐ hěn ___, xièxie!", exampleVi: "Sức khỏe tôi rất tốt, cảm ơn!" },
+      { unit: 1, hanzi: "吗", pinyin: "ma", pos: "trợ từ", vi: "không (trợ từ nghi vấn)", example: "你今天忙___？", examplePinyin: "Nǐ jīntiān máng ___?", exampleVi: "Hôm nay bạn có bận không?" },
+      { unit: 1, hanzi: "呢", pinyin: "ne", pos: "trợ từ", vi: "thế, còn... thì sao", example: "我很好，你___？", examplePinyin: "Wǒ hěn hǎo, nǐ ___?", exampleVi: "Tôi rất khỏe, còn bạn thì sao?" },
+
+      // --- UNIT 2: 你是哪国人 (Countries & Names) ---
+      { unit: 2, hanzi: "叫", pinyin: "jiào", pos: "động từ", vi: "tên là, gọi là", example: "你___什么名字？", examplePinyin: "Nǐ ___ shénme míngzi?", exampleVi: "Bạn tên là gì?" },
+      { unit: 2, hanzi: "什么", pinyin: "shén me", pos: "đại từ", vi: "cái gì, gì", example: "这是___书？", examplePinyin: "Zhè shì ___ shū?", exampleVi: "Đây là sách gì?" },
+      { unit: 2, hanzi: "名字", pinyin: "míng zi", pos: "danh từ", vi: "tên", example: "我的___叫安娜。", examplePinyin: "Wǒ de ___ jiào Ānnà.", exampleVi: "Tên của tôi là Anna." },
+      { unit: 2, hanzi: "哪", pinyin: "nǎ", pos: "đại từ", vi: "nào", example: "你是___国人？", examplePinyin: "Nǐ shì ___ guó rén?", exampleVi: "Bạn là người nước nào?" },
+      { unit: 2, hanzi: "国", pinyin: "guó", pos: "danh từ", vi: "nước, quốc gia", example: "我是中___人。", examplePinyin: "Wǒ shì Zhōng___ rén.", exampleVi: "Tôi là người Trung Quốc." },
+      { unit: 2, hanzi: "人", pinyin: "rén", pos: "danh từ", vi: "người", example: "他是越南___。", examplePinyin: "Tā shì Yuènán ___.", exampleVi: "Anh ấy là người Việt Nam." },
+
+      // --- UNIT 3: 她是我的老师 (Family & School) ---
+      { unit: 3, hanzi: "这", pinyin: "zhè", pos: "đại từ", vi: "đây, này", example: "___是我的汉语书。", examplePinyin: "___ shì wǒ de Hànyǔ shū.", exampleVi: "Đây là sách tiếng Trung của tôi." },
+      { unit: 3, hanzi: "是", pinyin: "shì", pos: "động từ", vi: "là", example: "他___我的哥哥。", examplePinyin: "Tā ___ wǒ de gēge.", exampleVi: "Anh ấy là anh trai của tôi." },
+      { unit: 3, hanzi: "老师", pinyin: "lǎo shī", pos: "danh từ", vi: "giáo viên, thầy cô", example: "王___教我们汉语。", examplePinyin: "Wáng ___ jiāo wǒmen Hànyǔ.", exampleVi: "Thầy/Cô Vương dạy chúng tôi tiếng Trung." },
+      { unit: 3, hanzi: "学生", pinyin: "xué sheng", pos: "danh từ", vi: "học sinh, sinh viên", example: "我们都是大学___。", examplePinyin: "Wǒmen dōu shì dà___.", exampleVi: "Chúng tôi đều là sinh viên đại học." },
+      { unit: 3, hanzi: "同学", pinyin: "tóng xué", pos: "danh từ", vi: "bạn học", example: "玛丽是我的___。", examplePinyin: "Mǎlì shì wǒ de ___.", exampleVi: "Mary là bạn học của tôi." },
+      { unit: 3, hanzi: "朋友", pinyin: "péng you", pos: "danh từ", vi: "bạn bè", example: "他有很多中国___。", examplePinyin: "Tā yǒu hěn duō Zhōngguó ___.", exampleVi: "Anh ấy có rất nhiều bạn bè Trung Quốc." },
+
+      // --- UNIT 4: 你家有几口人 (Family & Numbers) ---
+      { unit: 4, hanzi: "家", pinyin: "jiā", pos: "danh từ", vi: "nhà, gia đình", example: "我___有四口人。", examplePinyin: "Wǒ ___ yǒu sì kǒu rén.", exampleVi: "Nhà tôi có bốn người." },
+      { unit: 4, hanzi: "有", pinyin: "yǒu", pos: "động từ", vi: "có", example: "我___一个哥哥。", examplePinyin: "Wǒ ___ yí gè gēge.", exampleVi: "Tôi có một người anh trai." },
+      { unit: 4, hanzi: "口", pinyin: "kǒu", pos: "lượng từ", vi: "người (lượng từ chỉ thành viên gia đình)", example: "你家有几___人？", examplePinyin: "Nǐ jiā yǒu jǐ ___ rén?", exampleVi: "Nhà bạn có mấy người?" },
+      { unit: 4, hanzi: "爸爸", pinyin: "bà ba", pos: "danh từ", vi: "bố, ba", example: "我___是医生。", examplePinyin: "Wǒ ___ shì yīshēng.", exampleVi: "Bố tôi là bác sĩ." },
+      { unit: 4, hanzi: "妈妈", pinyin: "mā ma", pos: "danh từ", vi: "mẹ, má", example: "我___很爱我。", examplePinyin: "Wǒ ___ hěn ài wǒ.", exampleVi: "Mẹ tôi rất yêu tôi." },
+      { unit: 4, hanzi: "哥哥", pinyin: "gē ge", pos: "danh từ", vi: "anh trai", example: "我___今年二十岁。", examplePinyin: "Wǒ ___ jīnnián èrshí suì.", exampleVi: "Anh trai tôi năm nay hai mươi tuổi." },
+
+      // --- UNIT 5: 我今年二十岁 (Age & Dates) ---
+      { unit: 5, hanzi: "今年", pinyin: "jīn nián", pos: "danh từ", vi: "năm nay", example: "我___十九岁。", examplePinyin: "Wǒ ___ shíjiǔ suì.", exampleVi: "Năm nay tôi mười chín tuổi." },
+      { unit: 5, hanzi: "岁", pinyin: "suì", pos: "lượng từ", vi: "tuổi", example: "妹妹今年五___了。", examplePinyin: "Mèimei jīnnián wǔ ___ le.", exampleVi: "Em gái năm nay năm tuổi rồi." },
+      { unit: 5, hanzi: "多大", pinyin: "duō dà", pos: "đại từ", vi: "bao nhiêu tuổi", example: "你弟弟今年___？", examplePinyin: "Nǐ dìdi jīnnián ___?", exampleVi: "Em trai bạn năm nay bao nhiêu tuổi?" },
+      { unit: 5, hanzi: "生日", pinyin: "shēng rì", pos: "danh từ", vi: "sinh nhật", example: "祝你___快乐！", examplePinyin: "Zhù nǐ ___ kuàilè!", exampleVi: "Chúc bạn sinh nhật vui vẻ!" },
+      { unit: 5, hanzi: "月", pinyin: "yuè", pos: "danh từ", vi: "tháng", example: "一___有三十一天。", examplePinyin: "Yī ___ yǒu sānshíyī tiān.", exampleVi: "Tháng Một có ba mươi mốt ngày." },
+      { unit: 5, hanzi: "号", pinyin: "hào", pos: "danh từ", vi: "ngày (văn nói), số", example: "今天是十月五___。", examplePinyin: "Jīntiān shì shí yuè wǔ ___.", exampleVi: "Hôm nay là ngày 5 tháng 10." },
+
+      // --- UNIT 6: 现在几点 (Time & Daily Routine) ---
+      { unit: 6, hanzi: "现在", pinyin: "xiàn zài", pos: "danh từ", vi: "bây giờ, hiện tại", example: "___是早上八点。", examplePinyin: "___ shì zǎoshang bā diǎn.", exampleVi: "Bây giờ là tám giờ sáng." },
+      { unit: 6, hanzi: "点", pinyin: "diǎn", pos: "lượng từ", vi: "giờ", example: "我们七___去学校。", examplePinyin: "Wǒmen qī ___ qù xuéxiào.", exampleVi: "Chúng tôi bảy giờ đi học." },
+      { unit: 6, hanzi: "分", pinyin: "fēn", pos: "lượng từ", vi: "phút", example: "现在是九点十___。", examplePinyin: "Xiànzài shì jiǔ diǎn shí ___.", exampleVi: "Bây giờ là chín giờ mười phút." },
+      { unit: 6, hanzi: "起床", pinyin: "qǐ chuáng", pos: "động từ", vi: "thức dậy, rời giường", example: "我每天早上六点___。", examplePinyin: "Wǒ měitiān zǎoshang liù diǎn ___.", exampleVi: "Mỗi sáng tôi thức dậy lúc sáu giờ." },
+      { unit: 6, hanzi: "吃饭", pinyin: "chī fàn", pos: "động từ", vi: "ăn cơm", example: "中午十二点我们去___。", examplePinyin: "Zhōngwǔ shí'èr diǎn wǒmen qù ___.", exampleVi: "Mười hai giờ trưa chúng tôi đi ăn cơm." },
+      { unit: 6, hanzi: "睡觉", pinyin: "shuì jiào", pos: "động từ", vi: "ngủ, đi ngủ", example: "晚上十一点我___。", examplePinyin: "Wǎnshang shíyī diǎn wǒ ___.", exampleVi: "Mười một giờ tối tôi đi ngủ." },
+
+      // --- UNIT 7: 你去哪儿 (Places & Actions) ---
+      { unit: 7, hanzi: "去", pinyin: "qù", pos: "động từ", vi: "đi", example: "明天我___北京。", examplePinyin: "Míngtiān wǒ ___ Běijīng.", exampleVi: "Ngày mai tôi đi Bắc Kinh." },
+      { unit: 7, hanzi: "图书馆", pinyin: "tú shū guǎn", pos: "danh từ", vi: "thư viện", example: "我常去___看书。", examplePinyin: "Wǒ cháng qù ___ kànshū.", exampleVi: "Tôi thường đến thư viện đọc sách." },
+      { unit: 7, hanzi: "看书", pinyin: "kàn shū", pos: "động từ", vi: "đọc sách", example: "他喜欢在房间里___。", examplePinyin: "Tā xǐhuan zài fángjiān lǐ ___.", exampleVi: "Cậu ấy thích đọc sách trong phòng." },
+      { unit: 7, hanzi: "宿舍", pinyin: "sù shè", pos: "danh từ", vi: "ký túc xá", example: "我的___在学校里。", examplePinyin: "Wǒ de ___ zài xuéxiào lǐ.", exampleVi: "Ký túc xá của tôi ở trong trường." },
+      { unit: 7, hanzi: "教室", pinyin: "jiào shì", pos: "danh từ", vi: "phòng học, lớp học", example: "学生们都在___里上课。", examplePinyin: "Xuéshengmen dōu zài ___ lǐ shàngkè.", exampleVi: "Học sinh đều đang học bài trong phòng học." },
+      { unit: 7, hanzi: "银行", pinyin: "yín háng", pos: "danh từ", vi: "ngân hàng", example: "我去___换钱。", examplePinyin: "Wǒ qù ___ huàn qián.", exampleVi: "Tôi đi ngân hàng đổi tiền." },
+
+      // --- UNIT 8: 买东西 (Shopping & Money) ---
+      { unit: 8, hanzi: "买", pinyin: "mǎi", pos: "động từ", vi: "mua", example: "妈妈去商店___水果。", examplePinyin: "Māma qù shāngdiàn ___ shuǐguǒ.", exampleVi: "Mẹ đi cửa hàng mua hoa quả." },
+      { unit: 8, hanzi: "水果", pinyin: "shuǐ guǒ", pos: "danh từ", vi: "hoa quả, trái cây", example: "我每天都吃新鲜___。", examplePinyin: "Wǒ měitiān dōu chī xīnxiān ___.", exampleVi: "Ngày nào tôi cũng ăn hoa quả tươi." },
+      { unit: 8, hanzi: "苹果", pinyin: "píng guǒ", pos: "danh từ", vi: "quả táo", example: "这个红___很甜。", examplePinyin: "Zhège hóng ___ hěn tián.", exampleVi: "Quả táo đỏ này rất ngọt." },
+      { unit: 8, hanzi: "多少钱", pinyin: "duō shao qián", pos: "cụm hỏi", vi: "bao nhiêu tiền", example: "请问，一斤苹果___？", examplePinyin: "Qǐngwèn, yì jīn píngguǒ ___?", exampleVi: "Xin hỏi, một cân táo bao nhiêu tiền?" },
+      { unit: 8, hanzi: "斤", pinyin: "jīn", pos: "lượng từ", vi: "cân Trung Quốc (500g)", example: "我要买两___香蕉。", examplePinyin: "Wǒ yào mǎi liǎng ___ xiāngjiāo.", exampleVi: "Tôi muốn mua hai cân chuối." },
+      { unit: 8, hanzi: "贵", pinyin: "guì", pos: "tính từ", vi: "đắt", example: "这件衣服太___了！", examplePinyin: "Zhè jiàn yīfu tài ___ le!", exampleVi: "Chiếc áo này đắt quá rồi!" },
+
+      // --- UNIT 9: 在饭馆 (Food & Drinks) ---
+      { unit: 9, hanzi: "喝", pinyin: "hē", pos: "động từ", vi: "uống", example: "你想___什么饮料？", examplePinyin: "Nǐ xiǎng ___ shénme yǐnliào?", exampleVi: "Bạn muốn uống đồ uống gì?" },
+      { unit: 9, hanzi: "茶", pinyin: "chá", pos: "danh từ", vi: "trà", example: "爸爸喜欢___绿茶。", examplePinyin: "Bàba xǐhuan hē lǜ___.", exampleVi: "Bố thích uống trà xanh." },
+      { unit: 9, hanzi: "咖啡", pinyin: "kā fēi", pos: "danh từ", vi: "cà phê", example: "早上我喝一杯___。", examplePinyin: "Zǎoshang wǒ hē yì bēi ___.", exampleVi: "Buổi sáng tôi uống một cốc cà phê." },
+      { unit: 9, hanzi: "米饭", pinyin: "mǐ fàn", pos: "danh từ", vi: "cơm", example: "我爱吃___和青菜。", examplePinyin: "Wǒ ài chī ___ hé qīngcài.", exampleVi: "Tôi thích ăn cơm và rau xanh." },
+      { unit: 9, hanzi: "饺子", pinyin: "jiǎo zi", pos: "danh từ", vi: "sủi cảo, bánh chẻo", example: "中国___非常好吃。", examplePinyin: "Zhōngguó ___ fēicháng hǎochī.", exampleVi: "Sủi cảo Trung Quốc vô cùng ngon." },
+      { unit: 9, hanzi: "好吃", pinyin: "hǎo chī", pos: "tính từ", vi: "ngon (đồ ăn)", example: "妈妈做的菜真___！", examplePinyin: "Māma zuò de cài zhēn ___!", exampleVi: "Món ăn mẹ nấu thật ngon!" },
+
+      // --- UNIT 10: 我的房间 (Rooms & Location) ---
+      { unit: 10, hanzi: "房间", pinyin: "fáng jiān", pos: "danh từ", vi: "căn phòng", example: "我的___很小，但是很干净。", examplePinyin: "Wǒ de ___ hěn xiǎo, dànshì hěn gānjìng.", exampleVi: "Phòng của tôi rất nhỏ, nhưng rất sạch sẽ." },
+      { unit: 10, hanzi: "桌子", pinyin: "zhuō zi", pos: "danh từ", vi: "cái bàn", example: "___上有一台电脑。", examplePinyin: "___ shàng yǒu yì tái diànnǎo.", exampleVi: "Trên bàn có một chiếc máy tính." },
+      { unit: 10, hanzi: "椅子", pinyin: "yǐ zi", pos: "danh từ", vi: "cái ghế", example: "桌子旁边有两把___。", examplePinyin: "Zhuōzi pángbiān yǒu liǎng bǎ ___.", exampleVi: "Bên cạnh bàn có hai chiếc ghế." },
+      { unit: 10, hanzi: "书", pinyin: "shū", pos: "danh từ", vi: "sách", example: "书包里有很多___。", examplePinyin: "Shūbāo lǐ yǒu hěn duō ___.", exampleVi: "Trong cặp sách có rất nhiều sách." },
+      { unit: 10, hanzi: "在", pinyin: "zài", pos: "động / giới từ", vi: "ở, tại", example: "小猫___椅子下面。", examplePinyin: "Xiǎomāo ___ yǐzi xiàmiàn.", exampleVi: "Con mèo nhỏ ở dưới cái ghế." },
+      { unit: 10, hanzi: "旁边", pinyin: "páng biān", pos: "danh từ", vi: "bên cạnh", example: "图书馆在银行___。", examplePinyin: "Túshūguǎn zài yínháng ___.", exampleVi: "Thư viện ở bên cạnh ngân hàng." },
+
+      // --- UNIT 11: 交通工具 (Transport) ---
+      { unit: 11, hanzi: "怎么", pinyin: "zěn me", pos: "đại từ", vi: "như thế nào, bằng cách nào", example: "你___去学校？", examplePinyin: "Nǐ ___ qù xuéxiào?", exampleVi: "Bạn đi đến trường bằng cách nào?" },
+      { unit: 11, hanzi: "坐", pinyin: "zuò", pos: "động từ", vi: "ngồi, đi (bằng phương tiện)", example: "我每天___地铁去上班。", examplePinyin: "Wǒ měitiān ___ dìtiě qù shàngbān.", exampleVi: "Ngày nào tôi cũng đi tàu điện ngầm đi làm." },
+      { unit: 11, hanzi: "公共汽车", pinyin: "gōng gòng qì chē", pos: "danh từ", vi: "xe buýt", example: "坐___去公园很便宜。", examplePinyin: "Zuò ___ qù gōngyuán hěn piányi.", exampleVi: "Đi xe buýt đến công viên rất rẻ." },
+      { unit: 11, hanzi: "出租车", pinyin: "chū zū chē", pos: "danh từ", vi: "xe taxi", example: "下雨了，我们打___吧。", examplePinyin: "Xiàyǔ le, wǒmen dǎ ___ ba.", exampleVi: "Trời mưa rồi, chúng ta gọi xe taxi nhé." },
+      { unit: 11, hanzi: "地铁", pinyin: "dì tiě", pos: "danh từ", vi: "tàu điện ngầm", example: "北京的___又快又方便。", examplePinyin: "Běijīng de ___ yòu kuài yòu fāngbiàn.", exampleVi: "Tàu điện ngầm ở Bắc Kinh vừa nhanh vừa tiện." },
+      { unit: 11, hanzi: "骑", pinyin: "qí", pos: "động từ", vi: "cưỡi, đạp (xe đạp/xe máy)", example: "哥哥喜欢___自行车。", examplePinyin: "Gēge xǐhuan ___ zìxíngchē.", exampleVi: "Anh trai thích đạp xe đạp." },
+
+      // --- UNIT 12: 天气怎么样 (Weather) ---
+      { unit: 12, hanzi: "天气", pinyin: "tiān qì", pos: "danh từ", vi: "thời tiết", example: "今天___很好，不冷也不热。", examplePinyin: "Jīntiān ___ hěn hǎo, bù lěng yě bú rè.", exampleVi: "Thời tiết hôm nay rất đẹp, không lạnh cũng không nóng." },
+      { unit: 12, hanzi: "怎么样", pinyin: "zěn me yàng", pos: "đại từ", vi: "thế nào, ra sao", example: "河内冬天的天气___？", examplePinyin: "Hénèi dōngtiān de tiānqì ___?", exampleVi: "Thời tiết mùa đông ở Hà Nội thế nào?" },
+      { unit: 12, hanzi: "冷", pinyin: "lěng", pos: "tính từ", vi: "lạnh", example: "冬天很___，你要多穿衣服。", examplePinyin: "Dōngtiān hěn ___, nǐ yào duō chuān yīfu.", exampleVi: "Mùa đông rất lạnh, bạn phải mặc nhiều áo vào." },
+      { unit: 12, hanzi: "热", pinyin: "rè", pos: "tính từ", vi: "nóng", example: "夏天太___了，我想去游泳。", examplePinyin: "Xiàtiān tài ___ le, wǒ xiǎng qù yóuyǒng.", exampleVi: "Mùa hè nóng quá, tôi muốn đi bơi." },
+      { unit: 12, hanzi: "下雨", pinyin: "xià yǔ", pos: "động từ", vi: "mưa, trời mưa", example: "外面正在___，别出去了。", examplePinyin: "Wàimiàn zhèngzài ___, bié chūqù le.", exampleVi: "Bên ngoài đang mưa, đừng ra ngoài nữa." },
+      { unit: 12, hanzi: "刮风", pinyin: "guā fēng", pos: "động từ", vi: "thổi gió, trời nổi gió", example: "今天___了，天气有点儿凉。", examplePinyin: "Jīntiān ___ le, tiānqì yǒudiǎnr liáng.", exampleVi: "Hôm nay nổi gió rồi, trời hơi se lạnh." },
+
+      // --- UNIT 13: 我在学习汉语 (Continuous Actions) ---
+      { unit: 13, hanzi: "正在", pinyin: "zhèng zài", pos: "phó từ", vi: "đang", example: "妹妹___房间里写作业。", examplePinyin: "Mèimei ___ fángjiān lǐ xiě zuòyè.", exampleVi: "Em gái đang làm bài tập trong phòng." },
+      { unit: 13, hanzi: "学习", pinyin: "xué xí", pos: "động từ", vi: "học tập", example: "我们每天都认真___。", examplePinyin: "Wǒmen měitiān dōu rènzhēn ___.", exampleVi: "Chúng tôi mỗi ngày đều chăm chỉ học tập." },
+      { unit: 13, hanzi: "汉语", pinyin: "Hàn yǔ", pos: "danh từ", vi: "tiếng Hán, tiếng Trung", example: "我觉得___很有意思。", examplePinyin: "Wǒ juéde ___ hěn yǒuyìsi.", exampleVi: "Tôi thấy tiếng Trung rất thú vị." },
+      { unit: 13, hanzi: "听", pinyin: "tīng", pos: "động từ", vi: "nghe", example: "爷爷喜欢___京剧。", examplePinyin: "Yéye xǐhuan ___ jīngjù.", exampleVi: "Ông nội thích nghe Kinh kịch." },
+      { unit: 13, hanzi: "音乐", pinyin: "yīn yuè", pos: "danh từ", vi: "âm nhạc", example: "晚上我喜欢一边喝茶一边听___。", examplePinyin: "Wǎnshang wǒ xǐhuan yìbiān hē chá yìbiān tīng ___.", exampleVi: "Buổi tối tôi thích vừa uống trà vừa nghe nhạc." },
+      { unit: 13, hanzi: "电视", pinyin: "diàn shì", pos: "danh từ", vi: "tivi, truyền hình", example: "爸爸正在客厅看___。", examplePinyin: "Bàba zhèngzài kètīng kàn ___.", exampleVi: "Bố đang xem tivi ở phòng khách." },
+
+      // --- UNIT 14: 她去商店了 (Completed Actions & Clothes) ---
+      { unit: 14, hanzi: "商店", pinyin: "shāng diàn", pos: "danh từ", vi: "cửa hàng", example: "学校旁边有一个小___。", examplePinyin: "Xuéxiào pángbiān yǒu yí gè xiǎo ___.", exampleVi: "Bên cạnh trường học có một cửa hàng nhỏ." },
+      { unit: 14, hanzi: "衣服", pinyin: "yī fu", pos: "danh từ", vi: "quần áo", example: "姐姐买了一件新___。", examplePinyin: "Jiějie mǎi le yí jiàn xīn ___.", exampleVi: "Chị gái đã mua một chiếc áo mới." },
+      { unit: 14, hanzi: "漂亮", pinyin: "piào liang", pos: "tính từ", vi: "xinh đẹp, đẹp", example: "这条裙子真___！", examplePinyin: "Zhè tiáo qúnzi zhēn ___!", exampleVi: "Chiếc váy này thật đẹp!" },
+      { unit: 14, hanzi: "颜色", pinyin: "yán sè", pos: "danh từ", vi: "màu sắc", example: "你喜欢什么___？", examplePinyin: "Nǐ xǐhuan shénme ___?", exampleVi: "Bạn thích màu sắc gì?" },
+      { unit: 14, hanzi: "喜欢", pinyin: "xǐ huan", pos: "động từ", vi: "thích", example: "我最___吃西瓜。", examplePinyin: "Wǒ zuì ___ chī xīguā.", exampleVi: "Tôi thích nhất là ăn dưa hấu." },
+      { unit: 14, hanzi: "昨天", pinyin: "zuó tiān", pos: "danh từ", vi: "hôm qua", example: "___我去朋友家玩了。", examplePinyin: "___ wǒ qù péngyou jiā wán le.", exampleVi: "Hôm qua tôi đã đến nhà bạn chơi." },
+
+      // --- UNIT 15: 我是坐飞机来的 (Past & Travel) ---
+      { unit: 15, hanzi: "飞机", pinyin: "fēi jī", pos: "danh từ", vi: "máy bay", example: "爸爸坐___去上海出差。", examplePinyin: "Bàba zuò ___ qù Shànghǎi chūchāi.", exampleVi: "Bố đi máy bay đến Thượng Hải công tác." },
+      { unit: 15, hanzi: "来", pinyin: "lái", pos: "động từ", vi: "đến, tới", example: "欢迎你___我家做客！", examplePinyin: "Huānyíng nǐ ___ wǒ jiā zuòkè!", exampleVi: "Hoan nghênh bạn đến nhà tôi chơi!" },
+      { unit: 15, hanzi: "北京", pinyin: "Běi jīng", pos: "danh từ", vi: "Bắc Kinh", example: "___是中国的首都。", examplePinyin: "___ shì Zhōngguó de shǒudū.", exampleVi: "Bắc Kinh là thủ đô của Trung Quốc." },
+      { unit: 15, hanzi: "旅游", pinyin: "lǚ yóu", pos: "động từ", vi: "du lịch", example: "暑假我想去中国___。", examplePinyin: "Shǔjià wǒ xiǎng qù Zhōngguó ___.", exampleVi: "Nghỉ hè tôi muốn đi Trung Quốc du lịch." },
+      { unit: 15, hanzi: "认识", pinyin: "rèn shi", pos: "động từ", vi: "quen biết", example: "___你我很高兴！", examplePinyin: "___ nǐ wǒ hěn gāoxìng!", exampleVi: "Quen biết bạn tôi rất vui!" },
+      { unit: 15, hanzi: "高兴", pinyin: "gāo xìng", pos: "tính từ", vi: "vui vẻ, mừng", example: "今天是周末，大家都很___。", examplePinyin: "Jīntiān shì zhōumò, dàjiā dōu hěn ___.", exampleVi: "Hôm nay là cuối tuần, mọi người đều rất vui." },
+
+      // --- UNIT 16: 你喜欢什么运动 (Sports & Hobbies) ---
+      { unit: 16, hanzi: "运动", pinyin: "yùn dòng", pos: "danh / động", vi: "thể thao, vận động", example: "你平时喜欢什么___？", examplePinyin: "Nǐ píngshí xǐhuan shénme ___?", exampleVi: "Bình thường bạn thích môn thể thao gì?" },
+      { unit: 16, hanzi: "踢足球", pinyin: "tī zú qiú", pos: "động từ", vi: "đá bóng", example: "男孩子们喜欢在操场上___。", examplePinyin: "Nánháizimen xǐhuan zài cāochǎng shàng ___.", exampleVi: "Các bạn nam thích đá bóng trên sân vận động." },
+      { unit: 16, hanzi: "打篮球", pinyin: "dǎ lán qiú", pos: "động từ", vi: "chơi bóng rổ", example: "哥哥每天下午都去___。", examplePinyin: "Gēge měitiān xiàwǔ dōu qù ___.", exampleVi: "Chiều nào anh trai cũng đi chơi bóng rổ." },
+      { unit: 16, hanzi: "游泳", pinyin: "yóu yǒng", pos: "động từ", vi: "bơi lội", example: "夏天去海边___真舒服。", examplePinyin: "Xiàtiān qù hǎibiān ___ zhēn shūfu.", exampleVi: "Mùa hè đi biển bơi lội thật thoải mái." },
+      { unit: 16, hanzi: "跑步", pinyin: "pǎo bù", pos: "động từ", vi: "chạy bộ", example: "爷爷每天早上都在公园___。", examplePinyin: "Yéye měitiān zǎoshang dōu zài gōngyuán ___.", exampleVi: "Sáng nào ông nội cũng chạy bộ ở công viên." },
+      { unit: 16, hanzi: "觉得", pinyin: "jué de", pos: "động từ", vi: "cảm thấy, thấy rằng", example: "我___学习汉语很有趣。", examplePinyin: "Wǒ ___ xuéxí Hànyǔ hěn yǒuqù.", exampleVi: "Tôi cảm thấy học tiếng Trung rất thú vị." },
+
+      // --- UNIT 17: 去医院 (Health & Body) ---
+      { unit: 17, hanzi: "医院", pinyin: "yī yuàn", pos: "danh từ", vi: "bệnh viện", example: "他生病了，妈妈带他去___。", examplePinyin: "Tā shēngbìng le, māma dài tā qù ___.", exampleVi: "Cậu ấy bị ốm rồi, mẹ đưa cậu ấy đi bệnh viện." },
+      { unit: 17, hanzi: "身体", pinyin: "shēn tǐ", pos: "danh từ", vi: "cơ thể, sức khỏe", example: "多运动对___很好。", examplePinyin: "Duō yùndòng duì ___ hěn hǎo.", exampleVi: "Vận động nhiều rất tốt cho sức khỏe." },
+      { unit: 17, hanzi: "不舒服", pinyin: "bù shū fu", pos: "tính từ", vi: "không khỏe, khó chịu", example: "我今天头疼，身体___。", examplePinyin: "Wǒ jīntiān tóuténg, shēntǐ ___.", exampleVi: "Hôm nay tôi đau đầu, trong người không khỏe." },
+      { unit: 17, hanzi: "发烧", pinyin: "fā shāo", pos: "động từ", vi: "bị sốt", example: "弟弟___了，三十九度。", examplePinyin: "Dìdi ___ le, sānshíjiǔ dù.", exampleVi: "Em trai bị sốt rồi, ba mươi chín độ." },
+      { unit: 17, hanzi: "感冒", pinyin: "gǎn mào", pos: "động / danh", vi: "cảm cúm, bị cảm", example: "天气变冷了，小心别___。", examplePinyin: "Tiānqì biàn lěng le, xiǎoxīn bié ___.", exampleVi: "Thời tiết trở lạnh rồi, cẩn thận kẻo bị cảm." },
+      { unit: 17, hanzi: "吃药", pinyin: "chī yào", pos: "động từ", vi: "uống thuốc", example: "医生说你要按时___，多喝水。", examplePinyin: "Yīshēng shuō nǐ yào ànshí ___, duō hē shuǐ.", exampleVi: "Bác sĩ nói bạn phải uống thuốc đúng giờ, uống nhiều nước." },
+
+      // --- UNIT 18: 问路 (Directions) ---
+      { unit: 18, hanzi: "请问", pinyin: "qǐng wèn", pos: "động từ", vi: "xin hỏi", example: "___，地铁站在哪儿？", examplePinyin: "___, dìtiězhàn zài nǎr?", exampleVi: "Xin hỏi, ga tàu điện ngầm ở đâu ạ?" },
+      { unit: 18, hanzi: "邮局", pinyin: "yóu jú", pos: "danh từ", vi: "bưu điện", example: "我去___寄一封信。", examplePinyin: "Wǒ qù ___ jì yì fēng xìn.", exampleVi: "Tôi đi bưu điện gửi một bức thư." },
+      { unit: 18, hanzi: "往", pinyin: "wǎng", pos: "giới từ", vi: "về phía, hướng về", example: "从这里一直___前走。", examplePinyin: "Cóng zhèlǐ yìzhí ___ qián zǒu.", exampleVi: "Từ đây đi thẳng về phía trước." },
+      { unit: 18, hanzi: "前", pinyin: "qián", pos: "danh từ", vi: "phía trước", example: "银行就在___面，不远。", examplePinyin: "Yínháng jiù zài ___miàn, bù yuǎn.", exampleVi: "Ngân hàng ở ngay phía trước, không xa đâu." },
+      { unit: 18, hanzi: "左", pinyin: "zuǒ", pos: "danh từ", vi: "bên trái", example: "到了路口往___拐。", examplePinyin: "Dào le lùkǒu wǎng ___ guǎi.", exampleVi: "Đến ngã tư thì rẽ sang trái." },
+      { unit: 18, hanzi: "右", pinyin: "yòu", pos: "danh từ", vi: "bên phải", example: "图书馆在学校___边。", examplePinyin: "Túshūguǎn zài xuéxiào ___biān.", exampleVi: "Thư viện ở bên phải trường học." },
+
+      // --- UNIT 19: 打电话 (Phone Calls) ---
+      { unit: 19, hanzi: "打电话", pinyin: "dǎ diàn huà", pos: "động từ", vi: "gọi điện thoại", example: "晚上我给妈妈___。", examplePinyin: "Wǎnshang wǒ gěi māma ___.", exampleVi: "Buổi tối tôi gọi điện thoại cho mẹ." },
+      { unit: 19, hanzi: "喂", pinyin: "wéi / wèi", pos: "thán từ", vi: "a-lô", example: "___，你好，请问大卫在吗？", examplePinyin: "___, nǐ hǎo, qǐngwèn Dàwèi zài ma?", exampleVi: "A-lô, xin chào, xin hỏi David có ở đó không?" },
+      { unit: 19, hanzi: "找", pinyin: "zhǎo", pos: "động từ", vi: "tìm, gặp", example: "王老师在办公室，你可以去___他。", examplePinyin: "Wáng lǎoshī zài bàngōngshì, nǐ kěyǐ qù ___ tā.", exampleVi: "Thầy Vương ở văn phòng, bạn có thể đi tìm thầy." },
+      { unit: 19, hanzi: "事情", pinyin: "shì qing", pos: "danh từ", vi: "việc, sự việc", example: "今天下午我有一点儿___。", examplePinyin: "Jīntiān xiàwǔ wǒ yǒu yìdiǎnr ___.", exampleVi: "Chiều nay tôi có chút việc." },
+      { unit: 19, hanzi: "忙", pinyin: "máng", pos: "tính từ", vi: "bận rộn", example: "爸爸工作很___，经常加班。", examplePinyin: "Bàba gōngzuò hěn ___, jīngcháng jiābān.", exampleVi: "Bố làm việc rất bận, thường xuyên tăng ca." },
+      { unit: 19, hanzi: "明天", pinyin: "míng tiān", pos: "danh từ", vi: "ngày mai", example: "___是星期六，我们不上课。", examplePinyin: "___ shì xīngqīliù, wǒmen bú shàngkè.", exampleVi: "Ngày mai là thứ Bảy, chúng tôi không đi học." },
+
+      // --- UNIT 20: 过生日 (Parties & Gifts) ---
+      { unit: 20, hanzi: "礼物", pinyin: "lǐ wù", pos: "danh từ", vi: "quà tặng, món quà", example: "我给朋友买了一件生日___。", examplePinyin: "Wǒ gěi péngyou mǎi le yí jiàn shēngrì ___.", exampleVi: "Tôi đã mua một món quà sinh nhật cho bạn." },
+      { unit: 20, hanzi: "蛋糕", pinyin: "dàn gāo", pos: "danh từ", vi: "bánh kem, bánh ga-tô", example: "这个生日___又大又甜。", examplePinyin: "Zhège shēngrì ___ yòu dà yòu tián.", exampleVi: "Chiếc bánh kem sinh nhật này vừa to vừa ngọt." },
+      { unit: 20, hanzi: "唱歌", pinyin: "chàng gē", pos: "động từ", vi: "hát", example: "妹妹很喜欢___，唱得很好听。", examplePinyin: "Mèimei hěn xǐhuan ___, chàng de hěn hǎotīng.", exampleVi: "Em gái rất thích hát, hát rất hay." },
+      { unit: 20, hanzi: "跳舞", pinyin: "tiào wǔ", pos: "động từ", vi: "nhảy múa, khiêu vũ", example: "晚会上大家一起唱歌___。", examplePinyin: "Wǎnhuì shàng dàjiā yìqǐ chànggē ___.", exampleVi: "Trong buổi tiệc mọi người cùng nhau ca hát nhảy múa." },
+      { unit: 20, hanzi: "快乐", pinyin: "kuài lè", pos: "tính từ", vi: "vui vẻ, hạnh phúc", example: "祝大家新年___！", examplePinyin: "Zhù dàjiā xīnnián ___!", exampleVi: "Chúc mọi người năm mới vui vẻ!" },
+      { unit: 20, hanzi: "一起", pinyin: "yì qǐ", pos: "phó từ", vi: "cùng nhau", example: "周末我们___去看电影吧！", examplePinyin: "Zhōumò wǒmen ___ qù kàn diànyǐng ba!", exampleVi: "Cuối tuần chúng ta cùng nhau đi xem phim nhé!" },
+
+      // --- UNIT 21: 复习与生活 (Daily Life & Room) ---
+      { unit: 21, hanzi: "多少", pinyin: "duō shao", pos: "đại từ", vi: "bao nhiêu", example: "你们班有___个学生？", examplePinyin: "Nǐmen bān yǒu ___ gè xuésheng?", exampleVi: "Lớp của các bạn có bao nhiêu học sinh?" },
+      { unit: 21, hanzi: "干净", pinyin: "gān jìng", pos: "tính từ", vi: "sạch sẽ", example: "姐姐把房间打扫得很___。", examplePinyin: "Jiějie bǎ fángjiān dǎsǎo de hěn ___.", exampleVi: "Chị gái dọn dẹp căn phòng rất sạch sẽ." },
+      { unit: 21, hanzi: "方便", pinyin: "fāng biàn", pos: "tính từ", vi: "tiện lợi, thuận tiện", example: "学校附近有超市，买东西很___。", examplePinyin: "Xuéxiào fùjìn yǒu chāoshì, mǎi dōngxi hěn ___.", exampleVi: "Gần trường có siêu thị, mua đồ rất tiện lợi." },
+      { unit: 21, hanzi: "安静", pinyin: "ān jìng", pos: "tính từ", vi: "yên tĩnh", example: "图书馆里非常___，大家都在看书。", examplePinyin: "Túshūguǎn lǐ fēicháng ___, dàjiā dōu zài kànshū.", exampleVi: "Trong thư viện vô cùng yên tĩnh, mọi người đều đang đọc sách." },
+      { unit: 21, hanzi: "希望", pinyin: "xī wàng", pos: "động / danh", vi: "hy vọng, mong muốn", example: "我___以后能去中国留学。", examplePinyin: "Wǒ ___ yǐhòu néng qù Zhōngguó liúxué.", exampleVi: "Tôi hy vọng sau này có thể đi Trung Quốc du học." },
+      { unit: 21, hanzi: "准备", pinyin: "zhǔn bèi", pos: "động / danh", vi: "chuẩn bị", example: "我正在___明天的汉语考试。", examplePinyin: "Wǒ zhèngzài ___ míngtiān de Hànyǔ kǎoshì.", exampleVi: "Tôi đang chuẩn bị cho kỳ thi tiếng Trung ngày mai." }
+    ];
+
+    /* =========================================================================
+       3. GAME STATE & CONFIGURATION
+       ========================================================================= */
+    const state = {
+      playMode: 'teams',       // 'teams' | 'solo'
+      showPinyin: true,        // true | false (live toggleable!)
+      showExTranslation: true, // true | false (live toggleable!)
+      unitRange: 'all',        // 'all' | '1-7' | '8-14' | '15-21'
+      timerEnabled: false,     // false (Untimed default) | true (20s)
+      roundOption: 21,         // 10 | 21 | 42 | 'all'
+      gameMode: 'mix',         // 'meaning' | 'example' | 'mix'
+      currentRoundIndex: 0,
+      questions: [],
+      redScore: 0,
+      blueScore: 0,
+      activeTeam: 'red',
+      streak: 0,
+      answered: false,
+      timerInterval: null,
+      timeLeft: 20,
+      maxTime: 20,
+      recapLog: []
+    };
+
+    /* =========================================================================
+       4. SETUP & LIVE TOGGLES (PINYIN & TRANSLATION)
+       ========================================================================= */
+    function setPlayMode(mode) {
+      playSound('pop');
+      state.playMode = mode;
+      const teamsBtn = document.getElementById('modeTeamsBtn');
+      const soloBtn = document.getElementById('modeSoloBtn');
+
+      if (mode === 'teams') {
+        teamsBtn.className = "comic-btn bg-amber-300 py-2 px-2.5 font-cartoon font-bold text-xs sm:text-sm text-slate-900 ring-4 ring-slate-900";
+        soloBtn.className = "comic-btn bg-white py-2 px-2.5 font-cartoon font-bold text-xs sm:text-sm text-slate-700";
+      } else {
+        soloBtn.className = "comic-btn bg-amber-300 py-2 px-2.5 font-cartoon font-bold text-xs sm:text-sm text-slate-900 ring-4 ring-slate-900";
+        teamsBtn.className = "comic-btn bg-white py-2 px-2.5 font-cartoon font-bold text-xs sm:text-sm text-slate-700";
+      }
+    }
+
+    function togglePinyinSetting() {
+      playSound('pop');
+      state.showPinyin = !state.showPinyin;
+
+      const setupBtn = document.getElementById('setupPinyinBtn');
+      const liveBtn = document.getElementById('livePinyinBtn');
+      const liveLabel = document.getElementById('livePinyinLabel');
+
+      if (state.showPinyin) {
+        setupBtn.textContent = "🔤 Pinyin: ON";
+        setupBtn.classList.remove('bg-slate-200');
+        setupBtn.classList.add('bg-emerald-300');
+        liveLabel.textContent = "Pinyin: ON";
+        liveBtn.classList.remove('bg-slate-200');
+        liveBtn.classList.add('bg-emerald-300');
+      } else {
+        setupBtn.textContent = "汉字 Pinyin: OFF (Chỉ Hán Tự)";
+        setupBtn.classList.remove('bg-emerald-300');
+        setupBtn.classList.add('bg-slate-200');
+        liveLabel.textContent = "Pinyin: OFF";
+        liveBtn.classList.remove('bg-emerald-300');
+        liveBtn.classList.add('bg-slate-200');
+      }
+
+      // Live update active round elements if currently playing
+      document.querySelectorAll('.pinyin-dynamic').forEach(el => {
+        el.classList.toggle('hidden', !state.showPinyin);
+      });
+    }
+
+    function toggleTransSetting() {
+      playSound('pop');
+      state.showExTranslation = !state.showExTranslation;
+
+      const setupBtn = document.getElementById('setupTransBtn');
+      const liveBtn = document.getElementById('liveTransBtn');
+      const liveLabel = document.getElementById('liveTransLabel');
+
+      if (state.showExTranslation) {
+        setupBtn.textContent = "🇻🇳 Dịch Ví Dụ: ON";
+        setupBtn.classList.remove('bg-slate-200');
+        setupBtn.classList.add('bg-amber-300');
+        liveLabel.textContent = "Dịch Ví Dụ: ON";
+        liveBtn.classList.remove('bg-slate-200');
+        liveBtn.classList.add('bg-amber-200');
+      } else {
+        setupBtn.textContent = "🙈 Dịch Ví Dụ: OFF (Tự Đọc)";
+        setupBtn.classList.remove('bg-amber-300');
+        setupBtn.classList.add('bg-slate-200');
+        liveLabel.textContent = "Dịch Ví Dụ: OFF";
+        liveBtn.classList.remove('bg-amber-200');
+        liveBtn.classList.add('bg-slate-200');
+      }
+
+      // Live update example translation hint if currently in an unanswered Part 2 round
+      if (!state.answered) {
+        document.querySelectorAll('.ex-trans-dynamic').forEach(el => {
+          el.classList.toggle('hidden', !state.showExTranslation);
+        });
+      }
+    }
+
+    function setUnitRange(range) {
+      playSound('pop');
+      state.unitRange = range;
+      document.querySelectorAll('.unit-range-btn').forEach(btn => {
+        if (btn.dataset.range === range) {
+          btn.className = "unit-range-btn comic-btn bg-amber-300 py-1.5 px-2 font-cartoon font-bold text-xs text-slate-900 ring-3 ring-slate-900";
+        } else {
+          btn.className = "unit-range-btn comic-btn bg-white py-1.5 px-2 font-cartoon font-bold text-xs text-slate-700";
+        }
+      });
+    }
+
+    function toggleTimerSetting() {
+      playSound('pop');
+      state.timerEnabled = !state.timerEnabled;
+      const btn = document.getElementById('timerToggleBtn');
+      if (state.timerEnabled) {
+        btn.textContent = "⚡ 20s / câu: BẬT";
+        btn.classList.remove('bg-slate-200');
+        btn.classList.add('bg-emerald-300');
+      } else {
+        btn.textContent = "🐢 Không giới hạn giờ";
+        btn.classList.remove('bg-emerald-300');
+        btn.classList.add('bg-slate-200');
+      }
+    }
+
+    function cycleRounds() {
+      playSound('pop');
+      const opts = [10, 21, 42, 'all'];
+      const nextIdx = (opts.indexOf(state.roundOption) + 1) % opts.length;
+      state.roundOption = opts[nextIdx];
+      const labels = {
+        10: '🎯 10 Câu Hỏi Nhanh',
+        21: '🎯 21 Câu (Mỗi bài 1 từ)',
+        42: '🎯 42 Câu Ôn Tập Sâu',
+        all: '🔥 Toàn Bộ Từ Đã Chọn'
+      };
+      document.getElementById('roundsToggleBtn').textContent = labels[state.roundOption];
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getFilteredVocabPool() {
+      if (state.unitRange === '1-7') return VOCAB_BANK.filter(v => v.unit >= 1 && v.unit <= 7);
+      if (state.unitRange === '8-14') return VOCAB_BANK.filter(v => v.unit >= 8 && v.unit <= 14);
+      if (state.unitRange === '15-21') return VOCAB_BANK.filter(v => v.unit >= 15 && v.unit <= 21);
+      return [...VOCAB_BANK];
+    }
+
+    function buildQuestionDeck(mode) {
+      const pool = getFilteredVocabPool();
+      const targetCount = state.roundOption === 'all' ? pool.length : Math.min(state.roundOption, pool.length);
+
+      let selectedWords = shuffleArray(pool);
+      while (selectedWords.length < targetCount) {
+        selectedWords.push(...shuffleArray(pool));
+      }
+      selectedWords = selectedWords.slice(0, targetCount);
+
+      return selectedWords.map((vocabItem, idx) => {
+        const qType = mode === 'mix' ? (idx % 2 === 0 ? 'meaning' : 'example') : mode;
+
+        // Pick 3 distractors (preferring matching part of speech so options feel natural)
+        const samePos = VOCAB_BANK.filter(v => v.hanzi !== vocabItem.hanzi && v.pos === vocabItem.pos);
+        const diffPos = VOCAB_BANK.filter(v => v.hanzi !== vocabItem.hanzi && v.pos !== vocabItem.pos);
+        const distractors = [...shuffleArray(samePos), ...shuffleArray(diffPos)].slice(0, 3);
+
+        const options = shuffleArray([
+          { ...vocabItem, correct: true },
+          ...distractors.map(d => ({ ...d, correct: false }))
+        ]);
+
+        return {
+          type: qType,
+          target: vocabItem,
+          options
+        };
+      });
+    }
+
+    /* =========================================================================
+       5. START & RENDER ROUNDS
+       ========================================================================= */
+    function startGame(mode) {
+      playSound('pop');
+      state.gameMode = mode;
+      state.currentRoundIndex = 0;
+      state.redScore = 0;
+      state.blueScore = 0;
+      state.activeTeam = 'red';
+      state.streak = 0;
+      state.recapLog = [];
+      state.questions = buildQuestionDeck(mode);
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      document.getElementById('gameScreen').classList.add('flex');
+      document.getElementById('homeBtn').classList.remove('hidden');
+
+      const blueCard = document.getElementById('blueTeamCard');
+      const p1Name = document.getElementById('p1Name');
+      const scoreboardBar = document.getElementById('scoreboardBar');
+
+      if (state.playMode === 'teams') {
+        blueCard.classList.remove('hidden');
+        p1Name.textContent = "TEAM RED";
+        scoreboardBar.className = "grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-center";
+      } else {
+        blueCard.classList.add('hidden');
+        p1Name.textContent = "ĐIỂM CỦA BẠN";
+        scoreboardBar.className = "grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center";
+      }
+
+      updateScoreboardUI();
+      renderRound();
+    }
+
+    function restartSameMode() {
+      startGame(state.gameMode);
+    }
+
+    function returnToMenu() {
+      clearInterval(state.timerInterval);
+      playSound('pop');
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('flex');
+      document.getElementById('endScreen').classList.add('hidden');
+      document.getElementById('homeBtn').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+
+    function updateScoreboardUI() {
+      document.getElementById('redScore').textContent = state.redScore;
+      document.getElementById('blueScore').textContent = state.blueScore;
+      document.getElementById('roundCounter').textContent = `Câu ${state.currentRoundIndex + 1} / ${state.questions.length}`;
+
+      const streakBadge = document.getElementById('streakBadge');
+      if (state.streak >= 2) {
+        streakBadge.textContent = `🔥 ${state.streak}x Streak!`;
+        streakBadge.classList.remove('hidden');
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+
+      const redCard = document.getElementById('redTeamCard');
+      const blueCard = document.getElementById('blueTeamCard');
+      const p1Tag = document.getElementById('p1TurnTag');
+      const p2Tag = document.getElementById('p2TurnTag');
+
+      if (state.playMode === 'teams') {
+        if (state.activeTeam === 'red') {
+          redCard.classList.add('ring-4', 'ring-red-500', 'scale-[1.02]');
+          blueCard.classList.remove('ring-4', 'ring-blue-500', 'scale-[1.02]');
+          p1Tag.classList.remove('hidden');
+          p2Tag.classList.add('hidden');
+        } else {
+          blueCard.classList.add('ring-4', 'ring-blue-500', 'scale-[1.02]');
+          redCard.classList.remove('ring-4', 'ring-red-500', 'scale-[1.02]');
+          p2Tag.classList.remove('hidden');
+          p1Tag.classList.add('hidden');
+        }
+      } else {
+        redCard.classList.remove('ring-4', 'ring-red-500', 'scale-[1.02]');
+        p1Tag.textContent = "● CỐ LÊN NÀO!";
+        p1Tag.classList.remove('hidden');
+      }
+    }
+
+    function startRoundTimer() {
+      clearInterval(state.timerInterval);
+      const timerContainer = document.getElementById('timerContainer');
+      const timerFill = document.getElementById('timerFill');
+
+      if (!state.timerEnabled) {
+        timerContainer.classList.add('hidden');
+        return;
+      }
+
+      timerContainer.classList.remove('hidden');
+      state.maxTime = 20;
+      state.timeLeft = state.maxTime;
+      timerFill.style.width = '100%';
+      timerFill.className = 'h-full bg-emerald-400 transition-all duration-100';
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) {
+          clearInterval(state.timerInterval);
+          return;
+        }
+        state.timeLeft -= 0.1;
+        const pct = Math.max(0, (state.timeLeft / state.maxTime) * 100);
+        timerFill.style.width = `${pct}%`;
+
+        if (pct < 30) {
+          timerFill.className = 'h-full bg-red-500 transition-all duration-100';
+        } else if (pct < 60) {
+          timerFill.className = 'h-full bg-amber-400 transition-all duration-100';
+        }
+
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerInterval);
+          handleTimeout();
+        }
+      }, 100);
+    }
+
+    function handleTimeout() {
+      if (state.answered) return;
+      state.answered = true;
+      state.streak = 0;
+      playSound('wrong');
+
+      const q = state.questions[state.currentRoundIndex];
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.disabled = true;
+        const viReveal = btn.querySelector('.opt-vi-reveal');
+        if (viReveal) viReveal.classList.remove('hidden');
+        if (btn.dataset.isCorrect === "true") {
+          btn.classList.add('bg-emerald-300', 'ring-4', 'ring-slate-900');
+        }
+      });
+
+      state.recapLog.push({
+        vocab: q.target,
+        correct: false
+      });
+
+      showFeedback(false, "⏰ Hết giờ rồi! 0 điểm", q.target);
+    }
+
+    function speakCurrentTarget() {
+      const q = state.questions[state.currentRoundIndex];
+      if (!q) return;
+      if (q.type === 'meaning') {
+        speakChinese(q.target.hanzi);
+      } else {
+        speakChinese(q.target.example.replace('___', q.target.hanzi));
+      }
+    }
+
+    function renderRound() {
+      state.answered = false;
+      const q = state.questions[state.currentRoundIndex];
+      const v = q.target;
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.classList.add('hidden');
+      const stage = document.getElementById('questionStage');
+      stage.classList.remove('pop-in', 'shake-anim');
+      void stage.offsetWidth;
+      stage.classList.add('pop-in');
+
+      const modeBadge = document.getElementById('modeBadge');
+      const unitBadge = document.getElementById('unitBadge');
+      const speakBtnLabel = document.getElementById('speakBtnLabel');
+      const promptEl = document.getElementById('questionPrompt');
+      const area = document.getElementById('interactiveArea');
+
+      unitBadge.textContent = `📖 Boya Sơ Cấp · Bài ${v.unit} (${v.pos})`;
+      area.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const cardColors = ['bg-amber-50', 'bg-sky-50', 'bg-emerald-50', 'bg-pink-50'];
+      const badgeColors = ['bg-amber-300', 'bg-sky-300', 'bg-emerald-300', 'bg-pink-300'];
+
+      /* --- PART 1: WORD MEANING IN VIETNAMESE --- */
+      if (q.type === 'meaning') {
+        modeBadge.textContent = "🎯 PHẦN 1: NGHĨA TIẾNG VIỆT";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-sky-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        speakBtnLabel.textContent = "Nghe từ vựng";
+        promptEl.textContent = "Từ tiếng Trung dưới đây có nghĩa tiếng Việt là gì?";
+
+        // Big Hanzi + Optional Pinyin Display Box
+        const wordCard = document.createElement('div');
+        wordCard.className = "comic-card-sm bg-indigo-50 p-5 sm:p-6 mb-4 text-center";
+        wordCard.innerHTML = `
+          <div class="font-hanzi font-black text-4xl sm:text-6xl text-slate-900 tracking-wider">${v.hanzi}</div>
+          <div class="pinyin-dynamic ${state.showPinyin ? '' : 'hidden'} font-bold text-lg sm:text-2xl text-indigo-700 mt-1.5">${v.pinyin}</div>
+        `;
+        area.appendChild(wordCard);
+
+        // 4 Vietnamese Meaning Choices
+        const grid = document.createElement('div');
+        grid.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
+
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `opt-btn comic-btn ${cardColors[idx]} p-4 text-left flex items-center gap-3`;
+          btn.dataset.isCorrect = opt.correct ? "true" : "false";
+          btn.innerHTML = `
+            <span class="w-9 h-9 rounded-xl ${badgeColors[idx]} border-2 border-slate-800 font-cartoon font-extrabold flex items-center justify-center shrink-0 text-slate-900">${letters[idx]}</span>
+            <span class="font-extrabold text-base sm:text-lg text-slate-900">${opt.vi}</span>
+          `;
+          btn.onclick = () => handleOptionSelect(btn, opt, q);
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      }
+
+      /* --- PART 2: EASY EXAMPLE SENTENCE FILL-IN-THE-BLANK --- */
+      else {
+        modeBadge.textContent = "✏️ PHẦN 2: ĐIỀN TỪ VÀO VÍ DỤ";
+        modeBadge.className = "inline-flex items-center gap-1.5 bg-emerald-300 border-2 border-slate-800 rounded-full px-3.5 py-1 font-cartoon font-bold text-xs sm:text-sm text-slate-900";
+        speakBtnLabel.textContent = "Nghe cả câu";
+        promptEl.textContent = "Chọn từ thích hợp điền vào chỗ trống trong câu ví dụ đơn giản sau:";
+
+        const formattedHanzi = v.example.replace(
+          '___',
+          '<span class="inline-block bg-white border-b-4 border-slate-900 px-4 py-0.5 mx-1 rounded-lg text-indigo-700">_____</span>'
+        );
+        const formattedPinyin = v.examplePinyin.replace('___', '_____');
+
+        const sentCard = document.createElement('div');
+        sentCard.className = "comic-card-sm bg-amber-100 p-4 sm:p-5 mb-4 text-center space-y-2";
+        sentCard.innerHTML = `
+          <div class="font-hanzi font-extrabold text-xl sm:text-3xl text-slate-900 leading-relaxed">
+            ${formattedHanzi}
+          </div>
+          <div class="pinyin-dynamic ${state.showPinyin ? '' : 'hidden'} text-sm sm:text-base font-bold text-slate-700">
+            ${formattedPinyin}
+          </div>
+          <div class="ex-trans-dynamic ${state.showExTranslation ? '' : 'hidden'} inline-block bg-white/90 border-2 border-slate-800 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-extrabold text-emerald-900">
+            🇻🇳 Nghĩa câu: "${v.exampleVi}"
+          </div>
+        `;
+        area.appendChild(sentCard);
+
+        // 4 Hanzi (+ Optional Pinyin) Choices
+        const grid = document.createElement('div');
+        grid.className = "grid grid-cols-2 sm:grid-cols-4 gap-3";
+
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = `opt-btn comic-btn ${cardColors[idx]} p-4 flex flex-col items-center justify-center text-center min-h-[112px]`;
+          btn.dataset.isCorrect = opt.correct ? "true" : "false";
+          btn.innerHTML = `
+            <span class="w-7 h-7 rounded-lg ${badgeColors[idx]} border-2 border-slate-800 font-cartoon font-bold text-xs flex items-center justify-center mb-1.5">${letters[idx]}</span>
+            <span class="font-hanzi font-black text-2xl sm:text-3xl text-slate-900">${opt.hanzi}</span>
+            <span class="pinyin-dynamic ${state.showPinyin ? '' : 'hidden'} text-xs sm:text-sm font-bold text-slate-700 mt-1">${opt.pinyin}</span>
+            <span class="opt-vi-reveal hidden text-xs font-extrabold text-indigo-900 bg-white/90 px-2 py-0.5 rounded-lg mt-1.5">${opt.vi}</span>
+          `;
+          btn.onclick = () => handleOptionSelect(btn, opt, q);
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      }
+
+      updateScoreboardUI();
+      startRoundTimer();
+    }
+
+    /* =========================================================================
+       6. ANSWER EVALUATION & FEEDBACK
+       ========================================================================= */
+    function awardPoints(isCorrect) {
+      if (isCorrect) {
+        state.streak += 1;
+        const timeBonus = state.timerEnabled ? Math.round((state.timeLeft / state.maxTime) * 40) : 20;
+        const streakBonus = state.streak >= 2 ? (state.streak - 1) * 20 : 0;
+        const totalEarned = 100 + timeBonus + streakBonus;
+
+        if (state.playMode === 'teams' && state.activeTeam === 'blue') {
+          state.blueScore += totalEarned;
+        } else {
+          state.redScore += totalEarned;
+        }
+        updateScoreboardUI();
+        return totalEarned;
+      } else {
+        state.streak = 0;
+        updateScoreboardUI();
+        return 0;
+      }
+    }
+
+    function handleOptionSelect(clickedBtn, opt, q) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const isCorrect = opt.correct;
+      const pts = awardPoints(isCorrect);
+
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.disabled = true;
+        const viReveal = btn.querySelector('.opt-vi-reveal');
+        if (viReveal) viReveal.classList.remove('hidden');
+
+        if (btn.dataset.isCorrect === "true") {
+          btn.classList.remove('bg-amber-50', 'bg-sky-50', 'bg-emerald-50', 'bg-pink-50');
+          btn.classList.add('bg-emerald-300', 'ring-4', 'ring-slate-900');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.remove('bg-amber-50', 'bg-sky-50', 'bg-emerald-50', 'bg-pink-50');
+          btn.classList.add('bg-red-300');
+        }
+      });
+
+      state.recapLog.push({
+        vocab: q.target,
+        correct: isCorrect
+      });
+
+      if (isCorrect) {
+        playSound('correct');
+        launchConfetti();
+        showFeedback(true, `🎉 Chính xác! +${pts} điểm`, q.target);
+      } else {
+        playSound('wrong');
+        document.getElementById('questionStage').classList.add('shake-anim');
+        showFeedback(false, `💥 Chưa đúng rồi! Đáp án chuẩn là "${q.target.hanzi}"`, q.target);
+      }
+    }
+
+    function showFeedback(isSuccess, title, v) {
+      const box = document.getElementById('feedbackBox');
+      const titleEl = document.getElementById('feedbackTitle');
+      const wordLine = document.getElementById('feedbackWordLine');
+      const exBox = document.getElementById('feedbackExampleBox');
+      const nextBtn = document.getElementById('nextRoundBtn');
+
+      box.classList.remove('hidden', 'bg-emerald-100', 'bg-red-100');
+      box.classList.add(isSuccess ? 'bg-emerald-100' : 'bg-red-100');
+
+      titleEl.textContent = title;
+      titleEl.className = `font-cartoon font-extrabold text-xl sm:text-2xl ${isSuccess ? 'text-emerald-800' : 'text-red-800'}`;
+
+      wordLine.innerHTML = `
+        <span class="font-hanzi text-xl text-slate-900">${v.hanzi}</span>
+        <span class="text-indigo-700 font-bold">(${v.pinyin})</span>
+        <span class="text-xs bg-white border border-slate-800 rounded-full px-2 py-0.5 mx-1">${v.pos}</span>
+        → <span class="text-emerald-900 underline">${v.vi}</span>
+      `;
+
+      const fullHanzi = v.example.replace('___', `<strong class="text-indigo-700 underline">${v.hanzi}</strong>`);
+      const fullPinyin = v.examplePinyin.replace('___', v.pinyin);
+      exBox.innerHTML = `
+        <div class="font-hanzi font-bold text-slate-900">💬 ${fullHanzi}</div>
+        <div class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5">${fullPinyin}</div>
+        <div class="text-xs sm:text-sm font-extrabold text-emerald-900 mt-0.5">🇻🇳 ${v.exampleVi}</div>
+      `;
+
+      if (state.currentRoundIndex + 1 >= state.questions.length) {
+        nextBtn.innerHTML = `<span>Xem Bảng Vàng Kết Quả</span> <span>🏆</span>`;
+      } else {
+        nextBtn.innerHTML = `<span>Câu Tiếp Theo</span> <span>➡️</span>`;
+      }
+    }
+
+    function nextRound() {
+      playSound('pop');
+      if (state.currentRoundIndex + 1 >= state.questions.length) {
+        endGame();
+        return;
+      }
+
+      state.currentRoundIndex += 1;
+      if (state.playMode === 'teams') {
+        state.activeTeam = state.activeTeam === 'red' ? 'blue' : 'red';
+      }
+      renderRound();
+    }
+
+    /* =========================================================================
+       7. END SCREEN & WINNER PODIUM
+       ========================================================================= */
+    function endGame() {
+      clearInterval(state.timerInterval);
+      playSound('win');
+      launchConfetti();
+
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('flex');
+      document.getElementById('endScreen').classList.remove('hidden');
+
+      const headline = document.getElementById('winnerHeadline');
+      const subtext = document.getElementById('winnerSubtext');
+      const finalRed = document.getElementById('finalRedScore');
+      const finalBlue = document.getElementById('finalBlueScore');
+      const finalBlueBox = document.getElementById('finalBlueBox');
+      const finalRedLabel = document.getElementById('finalRedLabel');
+      const scoresGrid = document.getElementById('finalScoresGrid');
+
+      finalRed.textContent = state.redScore;
+      finalBlue.textContent = state.blueScore;
+
+      if (state.playMode === 'teams') {
+        finalBlueBox.classList.remove('hidden');
+        finalRedLabel.textContent = "🚀 TEAM RED";
+        scoresGrid.className = "grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto my-5";
+        if (state.redScore > state.blueScore) {
+          headline.textContent = "🚀 TEAM RED CHIẾN THẮNG!";
+          subtext.textContent = "Đội Đỏ đã chinh phục xuất sắc từ vựng Boya Sơ Cấp!";
+        } else if (state.blueScore > state.redScore) {
+          headline.textContent = "⚡ TEAM BLUE CHIẾN THẮNG!";
+          subtext.textContent = "Đội Xanh đã bứt phá ngoạn mục trong phòng Lab từ vựng!";
+        } else {
+          headline.textContent = "🤝 HAI ĐỘI HÒA NHAU!";
+          subtext.textContent = "Cả hai đội đều xứng đáng là Bậc Thầy Boya Elementary!";
+        }
+      } else {
+        finalBlueBox.classList.add('hidden');
+        finalRedLabel.textContent = "🌟 TỔNG ĐIỂM CỦA BẠN";
+        scoresGrid.className = "grid grid-cols-1 max-w-xs mx-auto my-5";
+        const correctCnt = state.recapLog.filter(r => r.correct).length;
+        headline.textContent = "🌟 HOÀN THÀNH XUẤT SẮC!";
+        subtext.textContent = `Bạn trả lời đúng ${correctCnt}/${state.questions.length} câu và đạt ${state.redScore} điểm!`;
+      }
+
+      // Populate Recap List
+      const recapList = document.getElementById('recapList');
+      recapList.innerHTML = '';
+      state.recapLog.forEach(entry => {
+        const v = entry.vocab;
+        const fullEx = v.example.replace('___', v.hanzi);
+        const div = document.createElement('div');
+        div.className = `comic-card-sm p-3 ${entry.correct ? 'bg-emerald-50' : 'bg-amber-50'} flex items-start gap-2.5`;
+        div.innerHTML = `
+          <span class="text-lg shrink-0">${entry.correct ? '✅' : '💡'}</span>
+          <div class="min-w-0">
+            <div class="font-bold text-slate-900 text-sm sm:text-base">
+              <span class="text-xs font-black bg-white border border-slate-800 rounded-full px-2 py-0.5 mr-1">Bài ${v.unit}</span>
+              <span class="font-hanzi text-lg font-black">${v.hanzi}</span>
+              <span class="text-indigo-700">(${v.pinyin})</span> — <span class="text-emerald-900">${v.vi}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">
+              💬 <span class="font-hanzi">${fullEx}</span> (${v.exampleVi})
+            </div>
+          </div>
+        `;
+        recapList.appendChild(div);
+      });
+    }
+
+    /* =========================================================================
+       8. CARTOON CONFETTI CELEBRATION ENGINE
+       ========================================================================= */
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ['#facc15', '#fb923c', '#4ade80', '#38bdf8', '#f472b6', '#a78bfa'];
+      for (let i = 0; i < 65; i++) {
+        particles.push({
+          x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+          y: confettiCanvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -Math.random() * 14 - 4,
+          size: 7 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12,
+          life: 85 + Math.random() * 30
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.42;
+        p.rot += p.vRot;
+        p.life -= 1;
+
+        cCtx.save();
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rot * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        cCtx.strokeStyle = '#1e293b';
+        cCtx.lineWidth = 2;
+        cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        cCtx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        cCtx.restore();
+
+        if (p.life <= 0) particles.splice(idx, 1);
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+
+    window.onload = function () {
+      animateConfetti();
+    };
+  </script>
+</body>
+</html>
